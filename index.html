@@ -7,430 +7,71 @@
   <link id="siteFavicon" rel="icon" href="/api/logo" />
   <link id="siteAppleIcon" rel="apple-touch-icon" href="/api/logo" />
   <style id="base-styles">
-    :root {
-      --bg: #070709;
-      --card-bg: rgba(16, 16, 20, 0.82);
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --gold: #eab308;
-      --red: #dc2626;
-      --border: rgba(234, 179, 8, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.14), transparent 48%),
-        radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.10), transparent 48%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    #dmplay-logo-bg {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.25s ease;
-      transform: translateZ(0);
-      will-change: transform, opacity;
-    }
-
-    body.admin-open #dmplay-logo-bg {
-      opacity: 0.22;
-    }
-
-    .page-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 24px 18px 56px;
-    }
-
-    /* Top Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo-box {
-      width: 58px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(234, 179, 8, 0.25));
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 16px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-tagline {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .top-pill {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      background: rgba(234, 179, 8, 0.08);
-      padding: 7px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Hero Card */
-    .hero {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      margin-bottom: 22px;
-    }
-
-    .hero-eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .hero-headline {
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: 0.02em;
-      margin-bottom: 14px;
-      background: linear-gradient(180deg, #ffffff 30%, #e5e5e5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 540px;
-      margin: 0 auto 26px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--red), #991b1b);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      padding: 15px 32px;
-      border-radius: 12px;
-      border: 1px solid rgba(234, 179, 8, 0.45);
-      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.4);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(220, 38, 38, 0.55);
-    }
-
-    .hero-note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Links Section */
-    .links-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-    }
-
-    .section-heading {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      text-decoration: none;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-    }
-
-    .link-btn:hover {
-      border-color: var(--gold);
-      background: rgba(234, 179, 8, 0.07);
-      transform: translateY(-1px);
-    }
-
-    .link-btn-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .link-btn-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .link-arrow {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 16px;
-    }
-
-    .footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Admin Panel — Solid surface for smooth scrolling */
-    .admin-wrap {
-      margin-top: 28px;
-      background: #101014;
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    .admin-wrap.hidden, .hidden {
-      display: none !important;
-    }
-
-    .admin-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .admin-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .security-note {
-      font-size: 12px;
-      color: #fde68a;
-      background: rgba(234, 179, 8, 0.08);
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-    }
-
-    .admin-group {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 18px;
-      margin-top: 18px;
-    }
-
-    .admin-group h3 {
-      font-size: 15px;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .field input, .field textarea {
-      width: 100%;
-      background: #09090b;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-family: inherit;
-      transition: border-color 0.15s ease;
-    }
-
-    .field input:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .range-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .range-row input[type="range"] {
-      flex: 1;
-      padding: 0;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-
-    .range-row input[type="number"] {
-      width: 82px;
-      text-align: center;
-    }
-
-    .field textarea {
-      min-height: 92px;
-      resize: vertical;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .btn-admin {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-admin:hover {
-      opacity: 0.92;
-    }
-
-    .btn-admin:active {
-      transform: scale(0.98);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #09090b;
-    }
-
-    .btn-dark {
-      background: #27272a;
-      color: #fff;
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .custom-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.4fr auto;
-      gap: 8px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-
-    @media (max-width: 640px) {
-      .custom-btn-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #86efac;
-    }
-
-    .status-msg.error {
-      color: #fca5a5;
-    }
+    :root { --bg: #070709; --card-bg: rgba(16,16,20,.84); --text: #f5f5f7; --muted: #a1a1aa; --gold: #eab308; --red: #dc2626; --border: rgba(234,179,8,.24); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg) radial-gradient(circle at 20% 20%, rgba(220,38,38,.14), transparent 48%), radial-gradient(circle at 80% 80%, rgba(234,179,8,.1), transparent 48%); color: var(--text); min-height: 100vh; line-height: 1.5; overflow-x: hidden; }
+    #dmplay-logo-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; transition: opacity .25s; }
+    body.admin-open #dmplay-logo-bg { opacity: .2; }
+    .page-shell { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 24px 18px 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-box { width: 58px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, rgba(220,38,38,.25), rgba(234,179,8,.25)); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--gold); overflow: hidden; flex-shrink: 0; }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-weight: 800; font-size: 17px; letter-spacing: .04em; }
+    .brand-tagline { font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+    .top-pill { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--gold); border: 1px solid var(--border); background: rgba(234,179,8,.08); padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+    .hero, .links-card { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 20px; padding: 32px 24px; margin-bottom: 20px; }
+    .hero { text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+    .hero-eyebrow, .section-heading { font-size: 12px; font-weight: 700; letter-spacing: .15em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; text-align: center; }
+    .hero-headline { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 14px; background: linear-gradient(180deg, #fff 30%, #e5e5e5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { color: var(--muted); font-size: 15px; max-width: 540px; margin: 0 auto 24px; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--red), #991b1b); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .06em; text-decoration: none; padding: 15px 32px; border-radius: 12px; border: 1px solid rgba(234,179,8,.45); box-shadow: 0 10px 28px rgba(220,38,38,.4); transition: transform .15s; }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .hero-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+    .links-grid { display: grid; gap: 12px; }
+    .link-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); color: var(--text); text-decoration: none; transition: .15s; }
+    .link-btn:hover { border-color: var(--gold); background: rgba(234,179,8,.07); transform: translateY(-1px); }
+    .link-btn-title { font-weight: 700; font-size: 15px; }
+    .link-btn-sub { font-size: 12px; color: var(--muted); }
+    .link-arrow { color: var(--gold); font-weight: 800; }
+    .compliance-box { margin-top: 20px; background: rgba(16,16,20,.78); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 18px 20px; text-align: center; }
+    .compliance-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .age-pill { font-weight: 900; font-size: 12px; color: #fca5a5; background: rgba(220,38,38,.16); border: 1px solid rgba(220,38,38,.45); padding: 4px 10px; border-radius: 999px; }
+    .rg-pill { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--gold); background: rgba(234,179,8,.08); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+    .compliance-text { font-size: 12px; color: var(--muted); max-width: 620px; margin: 0 auto 12px; }
+    .policy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+    .policy-link-btn { background: none; border: none; color: var(--gold); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+    .policy-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .policy-modal { background: #121216; border: 1px solid var(--border); border-radius: 18px; max-width: 560px; width: 100%; max-height: 82vh; display: flex; flex-direction: column; }
+    .policy-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .policy-modal-head h3 { font-size: 16px; color: var(--gold); }
+    .policy-modal-body { padding: 18px 20px; overflow-y: auto; font-size: 13px; color: #d4d4d8; line-height: 1.65; }
+    .policy-modal-body p { margin-bottom: 12px; }
+    .admin-wrap { margin-top: 28px; background: #101014; border: 1px solid rgba(234,179,8,.35); border-radius: 20px; padding: 24px; }
+    .hidden { display: none !important; }
+    .admin-title { font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .admin-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .security-note { font-size: 12px; color: #fde68a; background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.25); padding: 10px 14px; border-radius: 10px; margin-bottom: 18px; }
+    .admin-group { border-top: 1px solid rgba(255,255,255,.08); padding-top: 16px; margin-top: 16px; }
+    .admin-group h3 { font-size: 15px; color: var(--gold); margin-bottom: 10px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .field input, .field textarea { width: 100%; background: #09090b; border: 1px solid rgba(255,255,255,.14); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-family: inherit; }
+    .field textarea { min-height: 86px; resize: vertical; font-family: monospace; }
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--gold); }
+    .range-row input[type="number"] { width: 80px; text-align: center; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-admin { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: #09090b; }
+    .btn-dark { background: #27272a; color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .custom-btn-row { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 640px) { .custom-btn-row { grid-template-columns: 1fr; } }
+    .status-msg { margin-top: 10px; font-size: 13px; color: #86efac; }
+    .status-msg.error { color: #fca5a5; }
   </style>
   <style id="custom-user-css"></style>
 </head>
@@ -454,9 +95,7 @@
         <div class="hero-eyebrow" id="viewSmallHeading">WELCOME TO DMPLAY</div>
         <h1 class="hero-headline" id="viewHeadline">PLAY YOUR WAY.<br>STAY CONNECTED.</h1>
         <p class="hero-desc" id="viewDescription">Register using our official invitation link and explore our community links below.</p>
-        <a class="btn-primary" id="viewRegisterBtn" href="https://dmplay20.com" target="_blank" rel="noopener noreferrer">
-          REGISTER NOW ↗
-        </a>
+        <a class="btn-primary" id="viewRegisterBtn" href="https://dmplay20.com" target="_blank" rel="noopener noreferrer">REGISTER NOW ↗</a>
         <div class="hero-note" id="viewButtonNote">Use the official invitation link to get started.</div>
       </section>
 
@@ -464,29 +103,37 @@
         <div class="section-heading" id="viewLinksHeading">OFFICIAL LINKS &amp; COMMUNITY</div>
         <div class="links-grid" id="viewLinksGrid"></div>
       </section>
+
+      <section class="compliance-box" aria-label="Age restriction and legal disclosures">
+        <div class="compliance-badges">
+          <span class="age-pill">18+ ONLY</span>
+          <span class="rg-pill">PLAY RESPONSIBLY</span>
+        </div>
+        <p class="compliance-text">
+          This portal is strictly intended for adults aged 18 years and older (or the legal age of majority in your jurisdiction). Online gaming carries financial risk—please play responsibly and only within your means. Access is restricted in jurisdictions where online gaming is prohibited by law.
+        </p>
+        <div class="policy-links">
+          <button type="button" class="policy-link-btn" data-policy="privacy">Privacy Policy</button>
+          <button type="button" class="policy-link-btn" data-policy="terms">Terms of Service</button>
+          <button type="button" class="policy-link-btn" data-policy="responsible">Responsible Gaming</button>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">© <span id="footerBrand">DMPlay</span> · Official Portal</footer>
 
-    <!-- Admin Login Box -->
     <section class="admin-wrap hidden" id="adminLoginBox">
       <h2 class="admin-title">DMPlay Admin Login</h2>
-      <p class="admin-sub">Log in with the admin password configured in Cloudflare.</p>
-      <div class="field">
-        <label for="loginPassword">Admin password</label>
-        <input type="password" id="loginPassword" placeholder="Enter admin password" />
-      </div>
-      <div class="btn-row">
-        <button class="btn-admin btn-gold" id="loginSubmitBtn" type="button">Log in</button>
-      </div>
+      <p class="admin-sub">Log in with your admin password.</p>
+      <div class="field"><label for="loginPassword">Admin password</label><input type="password" id="loginPassword" /></div>
+      <div class="btn-row"><button class="btn-admin btn-gold" id="loginSubmitBtn" type="button">Log in</button></div>
       <div class="status-msg" id="loginStatus"></div>
     </section>
 
-    <!-- Admin Dashboard -->
     <section class="admin-wrap hidden" id="adminDashboard">
       <h2 class="admin-title">DMPlay Admin Dashboard</h2>
       <p class="admin-sub">Changes publish to the live website when you click Publish.</p>
-      <div class="security-note">Security: never share your admin password. Only trusted people should have access.</div>
+      <div class="security-note">Security: never share your admin password.</div>
 
       <div class="admin-group">
         <h3>Brand &amp; content</h3>
@@ -495,7 +142,7 @@
           <div class="field"><label>Tagline</label><input id="inTagline" /></div>
           <div class="field"><label>Top-right label</label><input id="inTopLabel" /></div>
           <div class="field"><label>Small hero heading</label><input id="inSmallHeading" /></div>
-          <div class="field"><label>Main headline (use | for line break)</label><input id="inHeadline" /></div>
+          <div class="field"><label>Main headline (| for line break)</label><input id="inHeadline" /></div>
           <div class="field"><label>Register button text</label><input id="inRegisterText" /></div>
           <div class="field"><label>Registration URL</label><input id="inRegisterUrl" /></div>
           <div class="field"><label>Small note under button</label><input id="inButtonNote" /></div>
@@ -506,7 +153,6 @@
 
       <div class="admin-group">
         <h3>DMPlay logo</h3>
-        <p class="admin-sub">Upload your header &amp; browser tab logo image (PNG, JPG, SVG or WebP; max 2 MB).</p>
         <div class="btn-row">
           <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
           <button class="btn-admin btn-dark" id="uploadLogoBtn" type="button">Upload logo</button>
@@ -516,7 +162,6 @@
 
       <div class="admin-group">
         <h3>Custom buttons manager</h3>
-        <p class="admin-sub">Add as many buttons as you need. Set exactly where each button sends visitors.</p>
         <div id="customButtonsEditor"></div>
         <button class="btn-admin btn-dark" id="addCustomBtn" type="button">＋ Add button</button>
       </div>
@@ -525,7 +170,7 @@
         <h3>Change admin password</h3>
         <div class="form-grid">
           <div class="field"><label>Current password</label><input type="password" id="curPassInput" /></div>
-          <div class="field"><label>New password (minimum 8 characters)</label><input type="password" id="newPassInput" /></div>
+          <div class="field"><label>New password (min 8 chars)</label><input type="password" id="newPassInput" /></div>
         </div>
         <button class="btn-admin btn-dark" id="updatePassBtn" type="button">Update admin password</button>
         <div class="status-msg" id="passStatus"></div>
@@ -536,23 +181,19 @@
         <div class="field">
           <label for="inLogoCount">Floating gold crowns count (0 – 60)</label>
           <div class="range-row">
-            <input type="range" id="inLogoCountRange" min="0" max="60" step="1" value="18" />
-            <input type="number" id="inLogoCount" min="0" max="60" step="1" value="18" />
+            <input type="range" id="inLogoCountRange" min="0" max="60" value="18" />
+            <input type="number" id="inLogoCount" min="0" max="60" value="18" />
           </div>
         </div>
         <div class="form-grid">
           <div class="field"><label>Background</label><input id="inBg" placeholder="#070709" /></div>
-          <div class="field"><label>Card background</label><input id="inCardBg" placeholder="rgba(16, 16, 20, 0.82)" /></div>
+          <div class="field"><label>Card background</label><input id="inCardBg" placeholder="rgba(16,16,20,.84)" /></div>
           <div class="field"><label>Main text</label><input id="inText" placeholder="#f5f5f7" /></div>
           <div class="field"><label>Secondary text</label><input id="inMuted" placeholder="#a1a1aa" /></div>
           <div class="field"><label>Gold</label><input id="inGold" placeholder="#eab308" /></div>
           <div class="field"><label>Red</label><input id="inRed" placeholder="#dc2626" /></div>
         </div>
-        <div class="field">
-          <label>Custom CSS (advanced)</label>
-          <textarea id="inCustomCss" placeholder=".hero { border-width: 2px; }"></textarea>
-        </div>
-
+        <div class="field"><label>Custom CSS (advanced)</label><textarea id="inCustomCss"></textarea></div>
         <div class="btn-row">
           <button class="btn-admin btn-gold" id="publishBtn" type="button">Publish changes</button>
           <button class="btn-admin btn-dark" id="previewBtn" type="button">Preview changes</button>
@@ -563,800 +204,299 @@
     </section>
   </div>
 
+  <div class="policy-modal-backdrop hidden" id="policyModalBackdrop" role="dialog" aria-modal="true">
+    <div class="policy-modal">
+      <div class="policy-modal-head">
+        <h3 id="policyModalTitle">Policy</h3>
+        <button type="button" class="btn-admin btn-dark" id="closePolicyModal">Close ✕</button>
+      </div>
+      <div class="policy-modal-body" id="policyModalBody"></div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_CONFIG = {
-      brandName: "DMPLAY",
-      tagline: "OFFICIAL PORTAL",
-      topLabel: "✦ OFFICIAL LINKS",
-      smallHeading: "WELCOME TO DMPLAY",
-      headline: "PLAY YOUR WAY.|STAY CONNECTED.",
+      brandName: "DMPLAY", tagline: "OFFICIAL PORTAL", topLabel: "✦ OFFICIAL LINKS",
+      smallHeading: "WELCOME TO DMPLAY", headline: "PLAY YOUR WAY.|STAY CONNECTED.",
       description: "Register using our official invitation link and explore our community links below.",
-      registerText: "REGISTER NOW ↗",
-      registerUrl: "https://dmplay20.com",
-      buttonNote: "Use the official invitation link to get started.",
-      linksHeading: "OFFICIAL LINKS & COMMUNITY",
-      logoUrl: "",
-      logoCount: 18,
-      buttons: [
-        { title: "Official Telegram Discussion", subtitle: "Join our active community channel", url: "https://t.me" }
-      ],
-      bg: "",
-      cardBg: "",
-      text: "",
-      muted: "",
-      gold: "",
-      red: "",
-      customCss: ""
+      registerText: "REGISTER NOW ↗", registerUrl: "https://dmplay20.com",
+      buttonNote: "Use the official invitation link to get started.", linksHeading: "OFFICIAL LINKS & COMMUNITY",
+      logoUrl: "", logoCount: 18,
+      buttons: [{ title: "Official Telegram Discussion", subtitle: "Join our active community channel", url: "https://t.me" }],
+      bg: "", cardBg: "", text: "", muted: "", gold: "", red: "", customCss: ""
     };
 
     let state = structuredClone(DEFAULT_CONFIG);
     const $ = (id) => document.getElementById(id);
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function clampCount(val) {
-      const n = Number(val);
-      if (!Number.isFinite(n)) return DEFAULT_CONFIG.logoCount;
-      return Math.max(0, Math.min(60, Math.round(n)));
-    }
+    const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const clamp = (v) => Number.isFinite(Number(v)) ? Math.max(0, Math.min(60, Math.round(Number(v)))) : DEFAULT_CONFIG.logoCount;
 
     function applyConfig(cfg) {
-      state = { ...DEFAULT_CONFIG, ...cfg };
-      state.logoCount = clampCount(state.logoCount);
+      state = { ...DEFAULT_CONFIG, ...cfg, logoCount: clamp(cfg?.logoCount ?? DEFAULT_CONFIG.logoCount) };
       if (!Array.isArray(state.buttons)) state.buttons = DEFAULT_CONFIG.buttons;
-
       document.title = `${state.brandName} · ${state.tagline}`;
-      $("viewBrandName").textContent = state.brandName;
-      $("footerBrand").textContent = state.brandName;
+      $("viewBrandName").textContent = $("footerBrand").textContent = state.brandName;
       $("viewTagline").textContent = state.tagline;
       $("viewTopLabel").textContent = state.topLabel;
       $("viewSmallHeading").textContent = state.smallHeading;
-      $("viewHeadline").innerHTML = escapeHtml(state.headline).replace(/\|/g, "<br>");
+      $("viewHeadline").innerHTML = esc(state.headline).replace(/\|/g, "<br>");
       $("viewDescription").textContent = state.description;
       $("viewRegisterBtn").textContent = state.registerText;
       $("viewRegisterBtn").href = state.registerUrl || "#";
       $("viewButtonNote").textContent = state.buttonNote;
       $("viewLinksHeading").textContent = state.linksHeading;
 
-      const logoBox = $("brandLogoBox");
+      const box = $("brandLogoBox");
       if (state.logoUrl) {
-        logoBox.innerHTML = `<img src="${escapeHtml(state.logoUrl)}" alt="${escapeHtml(state.brandName)} logo" />`;
-        $("siteFavicon").href = state.logoUrl;
-        $("siteAppleIcon").href = state.logoUrl;
+        box.innerHTML = `<img src="${esc(state.logoUrl)}" alt="${esc(state.brandName)}" />`;
+        $("siteFavicon").href = $("siteAppleIcon").href = state.logoUrl;
       } else {
-        logoBox.textContent = (state.brandName || "DM").slice(0, 2).toUpperCase();
+        box.textContent = (state.brandName || "DM").slice(0, 2).toUpperCase();
       }
 
-      const grid = $("viewLinksGrid");
-      grid.innerHTML = state.buttons.map((b) => `
-        <a class="link-btn" href="${escapeHtml(b.url || "#")}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="link-btn-title">${escapeHtml(b.title || "Link")}</div>
-            ${b.subtitle ? `<div class="link-btn-sub">${escapeHtml(b.subtitle)}</div>` : ""}
-          </div>
+      $("viewLinksGrid").innerHTML = state.buttons.map(b => `
+        <a class="link-btn" href="${esc(b.url || "#")}" target="_blank" rel="noopener noreferrer">
+          <div><div class="link-btn-title">${esc(b.title || "Link")}</div>${b.subtitle ? `<div class="link-btn-sub">${esc(b.subtitle)}</div>` : ""}</div>
           <span class="link-arrow">↗</span>
-        </a>
-      `).join("");
+        </a>`).join("");
 
-      const root = document.documentElement.style;
-      state.bg ? root.setProperty("--bg", state.bg) : root.removeProperty("--bg");
-      state.cardBg ? root.setProperty("--card-bg", state.cardBg) : root.removeProperty("--card-bg");
-      state.text ? root.setProperty("--text", state.text) : root.removeProperty("--text");
-      state.muted ? root.setProperty("--muted", state.muted) : root.removeProperty("--muted");
-      state.gold ? root.setProperty("--gold", state.gold) : root.removeProperty("--gold");
-      state.red ? root.setProperty("--red", state.red) : root.removeProperty("--red");
-
+      const r = document.documentElement.style;
+      [["--bg", state.bg], ["--card-bg", state.cardBg], ["--text", state.text], ["--muted", state.muted], ["--gold", state.gold], ["--red", state.red]]
+        .forEach(([k, v]) => v ? r.setProperty(k, v) : r.removeProperty(k));
       $("custom-user-css").textContent = state.customCss || "";
-
-      if (window.dmplayBg) {
-        window.dmplayBg.setCount(state.logoCount);
-      }
+      window.dmplayBg?.setCount(state.logoCount);
     }
 
     function fillAdminForm() {
-      $("inBrandName").value = state.brandName;
-      $("inTagline").value = state.tagline;
-      $("inTopLabel").value = state.topLabel;
-      $("inSmallHeading").value = state.smallHeading;
-      $("inHeadline").value = state.headline;
-      $("inRegisterText").value = state.registerText;
-      $("inRegisterUrl").value = state.registerUrl;
-      $("inButtonNote").value = state.buttonNote;
-      $("inLinksHeading").value = state.linksHeading;
-      $("inDescription").value = state.description;
-      $("inLogoCount").value = state.logoCount;
-      $("inLogoCountRange").value = state.logoCount;
-      $("inBg").value = state.bg || "";
-      $("inCardBg").value = state.cardBg || "";
-      $("inText").value = state.text || "";
-      $("inMuted").value = state.muted || "";
-      $("inGold").value = state.gold || "";
-      $("inRed").value = state.red || "";
+      $("inBrandName").value = state.brandName; $("inTagline").value = state.tagline; $("inTopLabel").value = state.topLabel;
+      $("inSmallHeading").value = state.smallHeading; $("inHeadline").value = state.headline; $("inRegisterText").value = state.registerText;
+      $("inRegisterUrl").value = state.registerUrl; $("inButtonNote").value = state.buttonNote; $("inLinksHeading").value = state.linksHeading;
+      $("inDescription").value = state.description; $("inLogoCount").value = $("inLogoCountRange").value = state.logoCount;
+      $("inBg").value = state.bg || ""; $("inCardBg").value = state.cardBg || ""; $("inText").value = state.text || "";
+      $("inMuted").value = state.muted || ""; $("inGold").value = state.gold || ""; $("inRed").value = state.red || "";
       $("inCustomCss").value = state.customCss || "";
       renderButtonsEditor();
     }
 
     function renderButtonsEditor() {
-      const wrap = $("customButtonsEditor");
-      const frag = document.createDocumentFragment();
-
+      const wrap = $("customButtonsEditor"), frag = document.createDocumentFragment();
       state.buttons.forEach((btn, idx) => {
         const row = document.createElement("div");
-        row.className = "custom-btn-row";
-        row.dataset.idx = idx;
-        row.innerHTML = `
-          <input placeholder="Button title" value="${escapeHtml(btn.title)}" data-field="title" />
-          <input placeholder="Subtitle (optional)" value="${escapeHtml(btn.subtitle || "")}" data-field="subtitle" />
-          <input placeholder="https://..." value="${escapeHtml(btn.url)}" data-field="url" />
-          <button class="btn-admin btn-red" type="button" data-remove="${idx}">✕</button>
-        `;
+        row.className = "custom-btn-row"; row.dataset.idx = idx;
+        row.innerHTML = `<input placeholder="Title" value="${esc(btn.title)}" data-field="title"/><input placeholder="Subtitle" value="${esc(btn.subtitle || "")}" data-field="subtitle"/><input placeholder="https://..." value="${esc(btn.url)}" data-field="url"/><button class="btn-admin btn-red" type="button" data-remove="${idx}">✕</button>`;
         frag.appendChild(row);
       });
-
-      wrap.innerHTML = "";
-      wrap.appendChild(frag);
+      wrap.innerHTML = ""; wrap.appendChild(frag);
     }
 
-    $("customButtonsEditor").addEventListener("input", (e) => {
-      const field = e.target.dataset.field;
-      if (!field) return;
-      const row = e.target.closest(".custom-btn-row");
-      if (!row) return;
-      const idx = Number(row.dataset.idx);
-      if (state.buttons[idx]) state.buttons[idx][field] = e.target.value;
+    $("customButtonsEditor").addEventListener("input", e => {
+      const f = e.target.dataset.field, idx = e.target.closest(".custom-btn-row")?.dataset.idx;
+      if (f && idx !== undefined) state.buttons[Number(idx)][f] = e.target.value;
+    });
+    $("customButtonsEditor").addEventListener("click", e => {
+      if (e.target.dataset.remove !== undefined) { state.buttons.splice(Number(e.target.dataset.remove), 1); renderButtonsEditor(); }
     });
 
-    $("customButtonsEditor").addEventListener("click", (e) => {
-      const rem = e.target.dataset.remove;
-      if (rem === undefined) return;
-      state.buttons.splice(Number(rem), 1);
-      renderButtonsEditor();
+    const onCount = v => { const c = clamp(v); state.logoCount = $("inLogoCount").value = $("inLogoCountRange").value = c; window.dmplayBg?.setCount(c); window.dmplayBg?.pulsePreview(); };
+    $("inLogoCountRange").addEventListener("input", e => onCount(e.target.value));
+    $("inLogoCount").addEventListener("input", e => onCount(e.target.value));
+
+    const readForm = () => ({
+      ...state, brandName: $("inBrandName").value.trim() || DEFAULT_CONFIG.brandName, tagline: $("inTagline").value.trim(),
+      topLabel: $("inTopLabel").value.trim(), smallHeading: $("inSmallHeading").value.trim(), headline: $("inHeadline").value.trim(),
+      registerText: $("inRegisterText").value.trim(), registerUrl: $("inRegisterUrl").value.trim(), buttonNote: $("inButtonNote").value.trim(),
+      linksHeading: $("inLinksHeading").value.trim(), description: $("inDescription").value.trim(), logoCount: clamp($("inLogoCount").value),
+      bg: $("inBg").value.trim(), cardBg: $("inCardBg").value.trim(), text: $("inText").value.trim(), muted: $("inMuted").value.trim(),
+      gold: $("inGold").value.trim(), red: $("inRed").value.trim(), customCss: $("inCustomCss").value
     });
 
-    function handleLogoCountChange(rawVal) {
-      const count = clampCount(rawVal);
-      state.logoCount = count;
-      $("inLogoCount").value = count;
-      $("inLogoCountRange").value = count;
-      if (window.dmplayBg) {
-        window.dmplayBg.setCount(count);
-        window.dmplayBg.pulsePreview();
-      }
-    }
-
-    $("inLogoCountRange").addEventListener("input", (e) => handleLogoCountChange(e.target.value));
-    $("inLogoCount").addEventListener("input", (e) => handleLogoCountChange(e.target.value));
-
-    function readAdminForm() {
-      return {
-        ...state,
-        brandName: $("inBrandName").value.trim() || DEFAULT_CONFIG.brandName,
-        tagline: $("inTagline").value.trim(),
-        topLabel: $("inTopLabel").value.trim(),
-        smallHeading: $("inSmallHeading").value.trim(),
-        headline: $("inHeadline").value.trim(),
-        registerText: $("inRegisterText").value.trim(),
-        registerUrl: $("inRegisterUrl").value.trim(),
-        buttonNote: $("inButtonNote").value.trim(),
-        linksHeading: $("inLinksHeading").value.trim(),
-        description: $("inDescription").value.trim(),
-        logoCount: clampCount($("inLogoCount").value),
-        bg: $("inBg").value.trim(),
-        cardBg: $("inCardBg").value.trim(),
-        text: $("inText").value.trim(),
-        muted: $("inMuted").value.trim(),
-        gold: $("inGold").value.trim(),
-        red: $("inRed").value.trim(),
-        customCss: $("inCustomCss").value
-      };
-    }
-
-    function setAdminMode(isOpen) {
-      document.body.classList.toggle("admin-open", isOpen);
-      if (window.dmplayBg) window.dmplayBg.setPaused(isOpen);
-    }
-
-    async function initApp() {
-      try {
-        const res = await fetch("/api/config", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          applyConfig(data.config || {});
-        } else {
-          applyConfig({});
-        }
-      } catch {
-        applyConfig({});
-      }
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("admin") === "1") {
-        try {
-          const sRes = await fetch("/api/session", { cache: "no-store" });
-          const sData = await sRes.json();
-          if (sData.authenticated) {
-            $("adminDashboard").classList.remove("hidden");
-            fillAdminForm();
-            setAdminMode(true);
-          } else {
-            $("adminLoginBox").classList.remove("hidden");
-          }
-        } catch {
-          $("adminLoginBox").classList.remove("hidden");
-        }
-      }
-    }
+    const setAdminMode = open => { document.body.classList.toggle("admin-open", open); window.dmplayBg?.setPaused(open); };
 
     $("loginSubmitBtn").addEventListener("click", async () => {
-      const status = $("loginStatus");
-      status.className = "status-msg";
-      status.textContent = "Logging in...";
+      const st = $("loginStatus"); st.className = "status-msg"; st.textContent = "Logging in...";
       try {
-        const res = await fetch("/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password: $("loginPassword").value })
-        });
+        const res = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("loginPassword").value }) });
         const data = await res.json();
-        if (!res.ok) {
-          status.className = "status-msg error";
-          status.textContent = data.error || "Login failed.";
-          return;
-        }
-        $("adminLoginBox").classList.add("hidden");
-        $("adminDashboard").classList.remove("hidden");
-        fillAdminForm();
-        setAdminMode(true);
-      } catch {
-        status.className = "status-msg error";
-        status.textContent = "Network error.";
-      }
+        if (!res.ok) { st.className = "status-msg error"; st.textContent = data.error || "Login failed."; return; }
+        $("adminLoginBox").classList.add("hidden"); $("adminDashboard").classList.remove("hidden"); fillAdminForm(); setAdminMode(true);
+      } catch { st.className = "status-msg error"; st.textContent = "Network error."; }
     });
 
-    $("addCustomBtn").addEventListener("click", () => {
-      state.buttons.push({ title: "New Link", subtitle: "", url: "https://" });
-      renderButtonsEditor();
-    });
+    $("addCustomBtn").addEventListener("click", () => { state.buttons.push({ title: "New Link", subtitle: "", url: "https://" }); renderButtonsEditor(); });
 
     $("uploadLogoBtn").addEventListener("click", async () => {
-      const file = $("logoFileInput").files[0];
-      const status = $("logoStatus");
-      if (!file) {
-        status.className = "status-msg error";
-        status.textContent = "Please choose an image file first.";
-        return;
-      }
-      status.className = "status-msg";
-      status.textContent = "Uploading logo...";
-      const fd = new FormData();
-      fd.append("file", file);
+      const file = $("logoFileInput").files[0], st = $("logoStatus");
+      if (!file) { st.className = "status-msg error"; st.textContent = "Choose an image first."; return; }
+      st.className = "status-msg"; st.textContent = "Uploading...";
+      const fd = new FormData(); fd.append("file", file);
       try {
-        const res = await fetch("/api/logo", { method: "POST", body: fd });
-        const data = await res.json();
-        if (!res.ok) {
-          status.className = "status-msg error";
-          status.textContent = data.error || "Upload failed.";
-          return;
-        }
-        state.logoUrl = data.url;
-        applyConfig(state);
-        status.textContent = "Logo uploaded! Click Publish changes to save.";
-      } catch {
-        status.className = "status-msg error";
-        status.textContent = "Upload error.";
-      }
+        const res = await fetch("/api/logo", { method: "POST", body: fd }); const data = await res.json();
+        if (!res.ok) { st.className = "status-msg error"; st.textContent = data.error || "Upload failed."; return; }
+        state.logoUrl = data.url; applyConfig(state); st.textContent = "Logo uploaded! Click Publish changes.";
+      } catch { st.className = "status-msg error"; st.textContent = "Upload error."; }
     });
 
     $("updatePassBtn").addEventListener("click", async () => {
-      const status = $("passStatus");
-      status.className = "status-msg";
-      status.textContent = "Updating password...";
+      const st = $("passStatus"); st.className = "status-msg"; st.textContent = "Updating...";
       try {
-        const res = await fetch("/api/password", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            currentPassword: $("curPassInput").value,
-            newPassword: $("newPassInput").value
-          })
-        });
+        const res = await fetch("/api/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currentPassword: $("curPassInput").value, newPassword: $("newPassInput").value }) });
         const data = await res.json();
-        if (!res.ok) {
-          status.className = "status-msg error";
-          status.textContent = data.error || "Could not update password.";
-          return;
-        }
-        $("curPassInput").value = "";
-        $("newPassInput").value = "";
-        status.textContent = "Password updated! Use your new password next time.";
-      } catch {
-        status.className = "status-msg error";
-        status.textContent = "Network error.";
-      }
+        if (!res.ok) { st.className = "status-msg error"; st.textContent = data.error || "Could not update password."; return; }
+        $("curPassInput").value = $("newPassInput").value = ""; st.textContent = "Password updated!";
+      } catch { st.className = "status-msg error"; st.textContent = "Network error."; }
     });
 
-    $("previewBtn").addEventListener("click", () => {
-      applyConfig(readAdminForm());
-      if (window.dmplayBg) window.dmplayBg.pulsePreview();
-      $("publishStatus").className = "status-msg";
-      $("publishStatus").textContent = "Preview applied (not published yet).";
-    });
-
+    $("previewBtn").addEventListener("click", () => { applyConfig(readForm()); window.dmplayBg?.pulsePreview(); $("publishStatus").textContent = "Preview applied."; });
     $("publishBtn").addEventListener("click", async () => {
-      const nextCfg = readAdminForm();
-      applyConfig(nextCfg);
-      const status = $("publishStatus");
-      status.className = "status-msg";
-      status.textContent = "Publishing...";
+      const cfg = readForm(); applyConfig(cfg); const st = $("publishStatus"); st.className = "status-msg"; st.textContent = "Publishing...";
       try {
-        const res = await fetch("/api/config", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ config: nextCfg })
-        });
+        const res = await fetch("/api/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ config: cfg }) });
         const data = await res.json();
-        if (!res.ok) {
-          status.className = "status-msg error";
-          status.textContent = data.error || "Publish failed.";
-          return;
-        }
-        status.textContent = "Published! Your live website has been updated.";
-      } catch {
-        status.className = "status-msg error";
-        status.textContent = "Network error while publishing.";
-      }
+        if (!res.ok) { st.className = "status-msg error"; st.textContent = data.error || "Publish failed."; return; }
+        st.textContent = "Published! Live website updated.";
+      } catch { st.className = "status-msg error"; st.textContent = "Network error."; }
     });
+    $("logoutBtn").addEventListener("click", async () => { await fetch("/api/logout", { method: "POST" }); location.href = location.pathname; });
 
-    $("logoutBtn").addEventListener("click", async () => {
-      await fetch("/api/logout", { method: "POST" });
-      window.location.href = window.location.pathname;
-    });
+    const POLICY_DOCS = {
+      privacy: { title: "Privacy Policy", html: "<p><strong>1. Data Collection:</strong> This informational portal does not sell personal data. Basic technical logs may be processed by Cloudflare for security and performance.</p><p><strong>2. External Destinations:</strong> Clicking outbound links directs you to third-party platforms governed by their own privacy policies.</p><p><strong>3. Cookies:</strong> Functional cookies are used strictly for admin authentication.</p>" },
+      terms: { title: "Terms of Service", html: "<p><strong>1. Eligibility (18+):</strong> By using this site, you confirm you are at least 18 years old (or the legal age in your jurisdiction).</p><p><strong>2. Portal Role:</strong> This site serves as an official navigation portal. Accounts and gameplay are governed by the destination operator's licensed terms.</p><p><strong>3. Local Laws:</strong> Visitors are responsible for complying with applicable local regulations.</p>" },
+      responsible: { title: "Responsible Gaming", html: "<p><strong>Play Within Your Limits:</strong> Gaming is entertainment, never a source of income or a way to recover losses.</p><p><strong>Support:</strong> Set deposit and time limits before playing. For confidential help, consult local counseling services or <em>BeGambleAware</em> / <em>Gambling Therapy</em>.</p>" }
+    };
+    document.querySelectorAll("[data-policy]").forEach(b => b.addEventListener("click", () => {
+      const d = POLICY_DOCS[b.dataset.policy]; if (!d) return;
+      $("policyModalTitle").textContent = d.title; $("policyModalBody").innerHTML = d.html; $("policyModalBackdrop").classList.remove("hidden");
+    }));
+    $("closePolicyModal").addEventListener("click", () => $("policyModalBackdrop").classList.add("hidden"));
+    $("policyModalBackdrop").addEventListener("click", e => { if (e.target === $("policyModalBackdrop")) $("policyModalBackdrop").classList.add("hidden"); });
 
-    /* Zero-Lag 90Hz/120Hz+ Luxury King's Crown Engine */
     (function () {
-      const canvas = $("dmplay-logo-bg");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+      const canvas = $("dmplay-logo-bg"), ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+      const LETTERS = ["D", "M", "P", "L", "A", "Y"], S = 180;
+      let paused = false, rafId = null, previewTimer = null, lastTime = performance.now(), w = 0, h = 0;
 
-      const LETTERS = ["D", "M", "P", "L", "A", "Y"];
-      let paused = false;
-      let rafId = null;
-      let previewTimer = null;
-      let lastTime = performance.now();
-
-      const SPRITE_SIZE = 180;
-      const crownSharp = document.createElement("canvas");
-      const crownBlurred = document.createElement("canvas");
-      crownSharp.width = crownBlurred.width = SPRITE_SIZE;
-      crownSharp.height = crownBlurred.height = SPRITE_SIZE;
-
-      function buildKingCrownSprites() {
-        const cCtx = crownSharp.getContext("2d");
-        const s = SPRITE_SIZE;
-        const cx = s * 0.5;
-        cCtx.clearRect(0, 0, s, s);
-
-        cCtx.save();
-        cCtx.shadowColor = "rgba(234, 179, 8, 0.35)";
-        cCtx.shadowBlur = 14;
-
-        const goldGrad = cCtx.createLinearGradient(cx - 58, 34, cx + 58, 138);
-        goldGrad.addColorStop(0, "#fef08a");
-        goldGrad.addColorStop(0.28, "#eab308");
-        goldGrad.addColorStop(0.55, "#ca8a04");
-        goldGrad.addColorStop(0.82, "#fde047");
-        goldGrad.addColorStop(1, "#854d0e");
-
-        const darkGoldGrad = cCtx.createLinearGradient(cx - 56, 64, cx + 56, 135);
-        darkGoldGrad.addColorStop(0, "#a16207");
-        darkGoldGrad.addColorStop(0.5, "#713f12");
-        darkGoldGrad.addColorStop(1, "#422006");
-
-        cCtx.fillStyle = darkGoldGrad;
-        cCtx.beginPath();
-        cCtx.moveTo(cx - 38, 110);
-        cCtx.lineTo(cx - 26, 62);
-        cCtx.lineTo(cx - 12, 96);
-        cCtx.lineTo(cx + 12, 96);
-        cCtx.lineTo(cx + 26, 62);
-        cCtx.lineTo(cx + 38, 110);
-        cCtx.closePath();
-        cCtx.fill();
-
-        cCtx.fillStyle = goldGrad;
-        cCtx.strokeStyle = "#fef9c3";
-        cCtx.lineWidth = 1.4;
-        cCtx.lineJoin = "round";
-
-        cCtx.beginPath();
-        cCtx.moveTo(cx - 48, 116);
-        cCtx.lineTo(cx - 59, 67);
-        cCtx.lineTo(cx - 33, 92);
-        cCtx.lineTo(cx - 20, 56);
-        cCtx.lineTo(cx - 8, 87);
-        cCtx.lineTo(cx, 42);
-        cCtx.lineTo(cx + 8, 87);
-        cCtx.lineTo(cx + 20, 56);
-        cCtx.lineTo(cx + 33, 92);
-        cCtx.lineTo(cx + 59, 67);
-        cCtx.lineTo(cx + 48, 116);
-        cCtx.closePath();
-        cCtx.fill();
-        cCtx.stroke();
-
-        cCtx.fillStyle = "#fef08a";
-        cCtx.fillRect(cx - 1.6, 29, 3.2, 12);
-        cCtx.fillRect(cx - 5.5, 33, 11, 3);
-
-        const tips = [
-          [cx - 59, 65, 3.4],
-          [cx - 20, 54, 3.4],
-          [cx + 20, 54, 3.4],
-          [cx + 59, 65, 3.4]
-        ];
-        for (const [tx, ty, tr] of tips) {
-          cCtx.beginPath();
-          cCtx.arc(tx, ty, tr, 0, Math.PI * 2);
-          cCtx.fillStyle = "#fef08a";
-          cCtx.fill();
-        }
-
-        cCtx.fillStyle = goldGrad;
-        cCtx.beginPath();
-        cCtx.roundRect(cx - 49, 118, 98, 15, 5);
-        cCtx.fill();
-        cCtx.stroke();
-
-        cCtx.fillStyle = "rgba(24, 12, 8, 0.65)";
-        cCtx.beginPath();
-        cCtx.roundRect(cx - 43, 122, 86, 7, 2.5);
-        cCtx.fill();
-
-        function drawJewel(jx, jy, rx, ry, isRuby) {
-          cCtx.fillStyle = isRuby ? "#dc2626" : "#fde047";
-          cCtx.beginPath();
-          cCtx.moveTo(jx, jy - ry);
-          cCtx.lineTo(jx + rx, jy);
-          cCtx.lineTo(jx, jy + ry);
-          cCtx.lineTo(jx - rx, jy);
-          cCtx.closePath();
-          cCtx.fill();
-        }
-
-        drawJewel(cx, 100, 5.2, 7.2, true);
-        drawJewel(cx, 125.5, 4.5, 4.5, true);
-        drawJewel(cx - 21, 125.5, 3.2, 3.2, false);
-        drawJewel(cx + 21, 125.5, 3.2, 3.2, false);
-        drawJewel(cx - 38, 125.5, 2.6, 2.6, true);
-        drawJewel(cx + 38, 125.5, 2.6, 2.6, true);
-        cCtx.restore();
-
-        const bCtx = crownBlurred.getContext("2d");
-        bCtx.clearRect(0, 0, s, s);
-        if ("filter" in bCtx) {
-          bCtx.filter = "blur(10px)";
-          bCtx.drawImage(crownSharp, 0, 0);
-          bCtx.filter = "none";
-        } else {
-          bCtx.globalAlpha = 0.55;
-          bCtx.drawImage(crownSharp, -4, -4, s + 8, s + 8);
-        }
-      }
+      const crownSharp = document.createElement("canvas"), crownBlur = document.createElement("canvas");
+      crownSharp.width = crownBlur.width = crownSharp.height = crownBlur.height = S;
+      const c = crownSharp.getContext("2d"), cx = S * .5;
+      c.shadowColor = "rgba(234,179,8,.35)"; c.shadowBlur = 14;
+      const g = c.createLinearGradient(cx - 58, 34, cx + 58, 138);
+      g.addColorStop(0, "#fef08a"); g.addColorStop(.3, "#eab308"); g.addColorStop(.6, "#ca8a04"); g.addColorStop(.85, "#fde047"); g.addColorStop(1, "#854d0e");
+      c.fillStyle = "#713f12"; c.beginPath(); c.moveTo(cx-38,110); c.lineTo(cx-26,62); c.lineTo(cx-12,96); c.lineTo(cx+12,96); c.lineTo(cx+26,62); c.lineTo(cx+38,110); c.fill();
+      c.fillStyle = g; c.strokeStyle = "#fef9c3"; c.lineWidth = 1.4; c.beginPath();
+      c.moveTo(cx-48,116); c.lineTo(cx-59,67); c.lineTo(cx-33,92); c.lineTo(cx-20,56); c.lineTo(cx-8,87); c.lineTo(cx,42); c.lineTo(cx+8,87); c.lineTo(cx+20,56); c.lineTo(cx+33,92); c.lineTo(cx+59,67); c.lineTo(cx+48,116); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = "#fef08a"; c.fillRect(cx-1.6,29,3.2,12); c.fillRect(cx-5.5,33,11,3);
+      [[cx-59,65],[cx-20,54],[cx+20,54],[cx+59,65]].forEach(([x,y]) => { c.beginPath(); c.arc(x,y,3.3,0,6.28); c.fill(); });
+      c.fillStyle = g; c.beginPath(); c.roundRect(cx-49,118,98,15,5); c.fill(); c.stroke();
+      [[cx,100,5,7,"#dc2626"],[cx,125.5,4.5,4.5,"#dc2626"],[cx-21,125.5,3.2,3.2,"#fde047"],[cx+21,125.5,3.2,3.2,"#fde047"]].forEach(([x,y,rx,ry,col]) => {
+        c.fillStyle = col; c.beginPath(); c.moveTo(x,y-ry); c.lineTo(x+rx,y); c.lineTo(x,y+ry); c.lineTo(x-rx,y); c.closePath(); c.fill();
+      });
+      const bCtx = crownBlur.getContext("2d");
+      if ("filter" in bCtx) { bCtx.filter = "blur(10px)"; bCtx.drawImage(crownSharp, 0, 0); bCtx.filter = "none"; } else { bCtx.globalAlpha = .5; bCtx.drawImage(crownSharp, 0, 0); }
 
       const letterSprites = {};
-      function buildLetterSprites() {
-        const size = 64;
-        for (const ch of LETTERS) {
-          const lc = document.createElement("canvas");
-          lc.width = size;
-          lc.height = size;
-          const lCtx = lc.getContext("2d");
+      LETTERS.forEach(ch => {
+        const lc = document.createElement("canvas"); lc.width = lc.height = 64;
+        const l = lc.getContext("2d"); l.translate(32, 32); l.font = '800 38px Georgia, serif'; l.textAlign = "center"; l.textBaseline = "middle";
+        l.shadowColor = "rgba(220,38,38,.9)"; l.shadowBlur = 11;
+        const lg = l.createLinearGradient(0, -18, 0, 18); lg.addColorStop(0, "#fef9c3"); lg.addColorStop(.5, "#facc15"); lg.addColorStop(1, "#b91c1c");
+        l.fillStyle = lg; l.fillText(ch, 0, 0); letterSprites[ch] = lc;
+      });
 
-          lCtx.save();
-          lCtx.translate(size * 0.5, size * 0.5);
-          lCtx.font = '800 38px Georgia, "Times New Roman", serif';
-          lCtx.textAlign = "center";
-          lCtx.textBaseline = "middle";
-          lCtx.shadowColor = "rgba(220, 38, 38, 0.92)";
-          lCtx.shadowBlur = 11;
+      const resize = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
+      addEventListener("resize", resize); resize();
 
-          const grad = lCtx.createLinearGradient(0, -18, 0, 18);
-          grad.addColorStop(0, "#fef9c3");
-          grad.addColorStop(0.45, "#facc15");
-          grad.addColorStop(0.82, "#ea580c");
-          grad.addColorStop(1, "#b91c1c");
+      const items = [], shards = [], embers = [];
+      const makeCrown = () => {
+        const r = (w < 640 ? 22 : 27) + Math.random() * 9, sp = 24 + Math.random() * 24, a = Math.random() * 6.28;
+        return { x: r*1.4 + Math.random()*Math.max(10, w-r*2.8), y: r + Math.random()*Math.max(10, h-r*2), r, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, spPhase: Math.random()*6.28, spSpeed: .7+Math.random()*.5, alpha: .44+Math.random()*.22, phase: "idle", elapsed: 0, dur: 2, cd: 0 };
+      };
 
-          lCtx.fillStyle = grad;
-          lCtx.fillText(ch, 0, 0);
-          lCtx.restore();
-
-          letterSprites[ch] = lc;
+      function ignite(it, nx, ny) {
+        if (it.phase !== "idle" || it.cd > 0) return;
+        it.phase = "reforming"; it.elapsed = 0; it.cd = 3.2;
+        const base = Math.atan2(ny, nx);
+        LETTERS.forEach((ch, i) => {
+          if (shards.length >= 96) return;
+          const ang = base + (i - 2.5) * .42 + (Math.random() - .5) * .25, sp = 46 + Math.random() * 48;
+          shards.push({ sprite: letterSprites[ch], x: it.x + (i-2.5)*it.r*.44, y: it.y, vx: it.vx*.3 + Math.cos(ang)*sp, vy: it.vy*.3 + Math.sin(ang)*sp - 14, rot: (Math.random()-.5)*.16, vrot: (Math.random()-.5)*.55, sz: Math.max(24, Math.round(it.r*1.15)), life: 1.5, max: 1.65 });
+        });
+        for (let s = 0; s < 8 && embers.length < 110; s++) {
+          const a = Math.random() * 6.28, sp = 22 + Math.random() * 50;
+          embers.push({ x: it.x, y: it.y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 38, r: 1.3+Math.random()*1.2, life: 1.1, max: 1.35, hot: s % 3 === 0 });
         }
       }
 
-      buildKingCrownSprites();
-      buildLetterSprites();
-
-      let w = 0, h = 0;
-      function resize() {
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w;
-        canvas.height = h;
-      }
-      window.addEventListener("resize", resize);
-      resize();
-
-      const items = [];
-      const shards = [];
-      const embers = [];
-
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      function createCrown() {
-        const r = (w < 640 ? 22 : 27) + Math.random() * 9;
-        const x = r * 1.4 + Math.random() * Math.max(10, w - r * 2.8);
-        const y = r + Math.random() * Math.max(10, h - r * 2);
-        const speed = 24 + Math.random() * 24;
-        const angle = Math.random() * Math.PI * 2;
-        return {
-          x, y, r,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          swayPhase: Math.random() * Math.PI * 2,
-          swaySpeed: 0.7 + Math.random() * 0.5,
-          alpha: 0.44 + Math.random() * 0.22,
-          phase: "idle",
-          reformElapsed: 0,
-          reformDuration: 2.0,
-          cooldown: 0
-        };
-      }
-
-      function triggerCrownIgnition(item, impactNx, impactNy) {
-        if (item.phase !== "idle" || item.cooldown > 0) return;
-
-        item.phase = "reforming";
-        item.reformElapsed = 0;
-        item.cooldown = 3.2;
-
-        const spread = item.r * 0.44;
-        const baseAngle = Math.atan2(impactNy, impactNx);
-
-        for (let idx = 0; idx < LETTERS.length; idx++) {
-          if (shards.length >= 96) break;
-          const slotOffset = (idx - 2.5) * spread;
-          const driftAngle = baseAngle + (idx - 2.5) * 0.42 + (Math.random() - 0.5) * 0.25;
-          const driftSpeed = 46 + Math.random() * 48;
-          shards.push({
-            sprite: letterSprites[LETTERS[idx]],
-            x: item.x + slotOffset,
-            y: item.y,
-            vx: item.vx * 0.3 + Math.cos(driftAngle) * driftSpeed,
-            vy: item.vy * 0.3 + Math.sin(driftAngle) * driftSpeed - 14,
-            rot: (Math.random() - 0.5) * 0.16,
-            vrot: (Math.random() - 0.5) * 0.55,
-            drawSize: Math.max(24, Math.round(item.r * 1.15)),
-            life: 1.45 + Math.random() * 0.2,
-            maxLife: 1.65
-          });
-        }
-
-        for (let s = 0; s < 8; s++) {
-          if (embers.length >= 110) break;
-          const a = Math.random() * Math.PI * 2;
-          const sp = 22 + Math.random() * 50;
-          embers.push({
-            x: item.x + (Math.random() - 0.5) * item.r,
-            y: item.y + (Math.random() - 0.5) * item.r * 0.6,
-            vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - (26 + Math.random() * 32),
-            radius: 1.2 + Math.random() * 1.4,
-            life: 0.8 + Math.random() * 0.55,
-            maxLife: 1.35,
-            hot: s % 3 === 0
-          });
-        }
-      }
-
-      function setCount(target) {
-        const count = clampCount(target);
-        while (items.length < count) items.push(createCrown());
-        if (items.length > count) items.length = count;
-        if (paused) drawStaticFrame();
-      }
-
-      function drawCrown(a, nowSec) {
-        const drawSize = a.r * 2.35;
-        const half = drawSize * 0.5;
-        const tilt = Math.sin(nowSec * a.swaySpeed + a.swayPhase) * 0.14;
-
-        ctx.save();
-        ctx.translate(a.x, a.y);
-        ctx.rotate(tilt);
-
+      function setCount(t) { const c = clamp(t); while (items.length < c) items.push(makeCrown()); if (items.length > c) items.length = c; }
+      function drawCrown(a, sec) {
+        const sz = a.r * 2.35, half = sz * .5;
+        ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(Math.sin(sec * a.spSpeed + a.spPhase) * .14);
         if (a.phase === "reforming") {
-          const t = Math.min(1, a.reformElapsed / a.reformDuration);
-          const eased = easeOutCubic(t);
-          const scale = 0.84 + eased * 0.16;
-          ctx.scale(scale, scale);
-
-          if (eased < 0.85) {
-            ctx.globalAlpha = a.alpha * (1 - eased * 0.7) * Math.min(1, eased * 2.2);
-            ctx.drawImage(crownBlurred, -half, -half, drawSize, drawSize);
-          }
-          ctx.globalAlpha = a.alpha * (eased * eased);
-          ctx.drawImage(crownSharp, -half, -half, drawSize, drawSize);
-        } else {
-          ctx.globalAlpha = a.alpha;
-          ctx.drawImage(crownSharp, -half, -half, drawSize, drawSize);
-        }
-
+          const e = 1 - Math.pow(1 - Math.min(1, a.elapsed / a.dur), 3);
+          ctx.scale(.84 + e * .16, .84 + e * .16);
+          if (e < .85) { ctx.globalAlpha = a.alpha * (1 - e*.7) * Math.min(1, e*2.2); ctx.drawImage(crownBlur, -half, -half, sz, sz); }
+          ctx.globalAlpha = a.alpha * e * e; ctx.drawImage(crownSharp, -half, -half, sz, sz);
+        } else { ctx.globalAlpha = a.alpha; ctx.drawImage(crownSharp, -half, -half, sz, sz); }
         ctx.restore();
       }
 
-      function drawStaticFrame() {
-        ctx.clearRect(0, 0, w, h);
-        const nowSec = performance.now() / 1000;
-        for (let i = 0; i < items.length; i++) {
-          items[i].phase = "idle";
-          drawCrown(items[i], nowSec);
-        }
-      }
-
       function step(now) {
-        if (paused) {
-          rafId = null;
-          return;
-        }
-
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-        lastTime = now;
-        const nowSec = now / 1000;
-
+        if (paused) { rafId = null; return; }
+        const dt = Math.min(.05, Math.max(.001, (now - lastTime) / 1000)); lastTime = now;
         ctx.clearRect(0, 0, w, h);
-
-        const len = items.length;
-        for (let i = 0; i < len; i++) {
+        for (let i = 0; i < items.length; i++) {
           const a = items[i];
-          if (a.cooldown > 0) a.cooldown = Math.max(0, a.cooldown - dt);
-
-          if (a.phase === "reforming") {
-            a.reformElapsed += dt;
-            if (a.reformElapsed >= a.reformDuration) {
-              a.phase = "idle";
-              a.reformElapsed = 0;
+          if (a.cd > 0) a.cd = Math.max(0, a.cd - dt);
+          if (a.phase === "reforming" && (a.elapsed += dt) >= a.dur) a.phase = "idle";
+          a.x += a.vx * dt; a.y += a.vy * dt;
+          const p = a.r * 1.15;
+          if (a.x < p) { a.x = p; a.vx = Math.abs(a.vx); } else if (a.x > w - p) { a.x = w - p; a.vx = -Math.abs(a.vx); }
+          if (a.y < p) { a.y = p; a.vy = Math.abs(a.vy); } else if (a.y > h - p) { a.y = h - p; a.vy = -Math.abs(a.vy); }
+          for (let j = i + 1; j < items.length; j++) {
+            const b = items[j], dx = b.x - a.x, dy = b.y - a.y, m = (a.r + b.r) * 1.05;
+            if (Math.abs(dx) > m || Math.abs(dy) > m) continue;
+            const d2 = dx*dx + dy*dy;
+            if (d2 > 0 && d2 < m*m) {
+              const d = Math.sqrt(d2), nx = dx/d, ny = dy/d, ov = (m - d) * .5;
+              a.x -= nx*ov; a.y -= ny*ov; b.x += nx*ov; b.y += ny*ov;
+              const dot = (b.vx - a.vx)*nx + (b.vy - a.vy)*ny;
+              if (dot < 0) { a.vx += dot*nx; a.vy += dot*ny; b.vx -= dot*nx; b.vy -= dot*ny; ignite(a, -nx, -ny); ignite(b, nx, ny); }
             }
           }
-
-          a.x += a.vx * dt;
-          a.y += a.vy * dt;
-
-          const pad = a.r * 1.15;
-          if (a.x - pad < 0) { a.x = pad; a.vx = Math.abs(a.vx); }
-          else if (a.x + pad > w) { a.x = w - pad; a.vx = -Math.abs(a.vx); }
-          if (a.y - pad < 0) { a.y = pad; a.vy = Math.abs(a.vy); }
-          else if (a.y + pad > h) { a.y = h - pad; a.vy = -Math.abs(a.vy); }
-
-          for (let j = i + 1; j < len; j++) {
-            const b = items[j];
-            const dx = b.x - a.x;
-            const maxR = (a.r + b.r) * 1.05;
-            if (Math.abs(dx) > maxR) continue;
-            const dy = b.y - a.y;
-            if (Math.abs(dy) > maxR) continue;
-
-            const distSq = dx * dx + dy * dy;
-            if (distSq > 0 && distSq < maxR * maxR) {
-              const dist = Math.sqrt(distSq);
-              const nx = dx / dist;
-              const ny = dy / dist;
-              const overlap = (maxR - dist) * 0.5;
-              a.x -= nx * overlap;
-              a.y -= ny * overlap;
-              b.x += nx * overlap;
-              b.y += ny * overlap;
-
-              const dvx = b.vx - a.vx;
-              const dvy = b.vy - a.vy;
-              const dot = dvx * nx + dvy * ny;
-              if (dot < 0) {
-                a.vx += dot * nx;
-                a.vy += dot * ny;
-                b.vx -= dot * nx;
-                b.vy -= dot * ny;
-
-                triggerCrownIgnition(a, -nx, -ny);
-                triggerCrownIgnition(b, nx, ny);
-              }
-            }
-          }
-
-          drawCrown(a, nowSec);
+          drawCrown(a, now / 1000);
         }
-
-        const drag = Math.pow(0.45, dt);
+        const drag = Math.pow(.45, dt);
         for (let k = shards.length - 1; k >= 0; k--) {
-          const sh = shards[k];
-          sh.life -= dt;
-          if (sh.life <= 0) {
-            shards.splice(k, 1);
-            continue;
-          }
-
-          sh.x += sh.vx * dt;
-          sh.y += sh.vy * dt;
-          sh.vy -= 8 * dt;
-          sh.vx *= drag;
-          sh.vy *= drag;
-          sh.rot += sh.vrot * dt;
-
-          const half = sh.drawSize * 0.5;
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, (sh.life / sh.maxLife) * 1.3);
-          ctx.translate(sh.x, sh.y);
-          ctx.rotate(sh.rot);
-          ctx.drawImage(sh.sprite, -half, -half, sh.drawSize, sh.drawSize);
-          ctx.restore();
+          const sh = shards[k]; if ((sh.life -= dt) <= 0) { shards.splice(k, 1); continue; }
+          sh.x += sh.vx*dt; sh.y += sh.vy*dt; sh.vy -= 8*dt; sh.vx *= drag; sh.vy *= drag; sh.rot += sh.vrot*dt;
+          ctx.save(); ctx.globalAlpha = Math.min(1, (sh.life/sh.max)*1.3); ctx.translate(sh.x, sh.y); ctx.rotate(sh.rot);
+          ctx.drawImage(sh.sprite, -sh.sz*.5, -sh.sz*.5, sh.sz, sh.sz); ctx.restore();
         }
-
         for (let s = embers.length - 1; s >= 0; s--) {
-          const em = embers[s];
-          em.life -= dt;
-          if (em.life <= 0) {
-            embers.splice(s, 1);
-            continue;
-          }
-          em.x += em.vx * dt;
-          em.y += em.vy * dt;
-
-          ctx.globalAlpha = (em.life / em.maxLife) * 0.85;
-          ctx.fillStyle = em.hot ? "#fde047" : "#f97316";
-          ctx.beginPath();
-          ctx.arc(em.x, em.y, em.radius, 0, Math.PI * 2);
-          ctx.fill();
+          const em = embers[s]; if ((em.life -= dt) <= 0) { embers.splice(s, 1); continue; }
+          em.x += em.vx*dt; em.y += em.vy*dt; ctx.globalAlpha = (em.life/em.max)*.85; ctx.fillStyle = em.hot ? "#fde047" : "#f97316";
+          ctx.beginPath(); ctx.arc(em.x, em.y, em.r, 0, 6.28); ctx.fill();
         }
-        ctx.globalAlpha = 1;
-
-        rafId = requestAnimationFrame(step);
+        ctx.globalAlpha = 1; rafId = requestAnimationFrame(step);
       }
 
-      function setPaused(nextPaused) {
-        paused = nextPaused;
-        if (!paused && !rafId) {
-          lastTime = performance.now();
-          rafId = requestAnimationFrame(step);
-        } else if (paused) {
-          drawStaticFrame();
-        }
-      }
-
-      function pulsePreview() {
-        if (!document.body.classList.contains("admin-open")) return;
-        clearTimeout(previewTimer);
-        document.body.classList.remove("admin-open");
-        setPaused(false);
-        previewTimer = setTimeout(() => {
-          document.body.classList.add("admin-open");
-          setPaused(true);
-        }, 3500);
-      }
-
-      window.dmplayBg = { setCount, setPaused, pulsePreview };
-
-      setCount(DEFAULT_CONFIG.logoCount);
-      rafId = requestAnimationFrame(step);
+      window.dmplayBg = {
+        setCount,
+        setPaused: p => { paused = p; if (!p && !rafId) { lastTime = performance.now(); rafId = requestAnimationFrame(step); } },
+        pulsePreview: () => { if (!document.body.classList.contains("admin-open")) return; clearTimeout(previewTimer); setAdminMode(false); previewTimer = setTimeout(() => setAdminMode(true), 3200); }
+      };
+      setCount(DEFAULT_CONFIG.logoCount); rafId = requestAnimationFrame(step);
     })();
 
-    initApp();
+    (async function initApp() {
+      try { const r = await fetch("/api/config", { cache: "no-store" }); applyConfig(r.ok ? (await r.json()).config || {} : {}); } catch { applyConfig({}); }
+      if (new URLSearchParams(location.search).get("admin") === "1") {
+        try {
+          const s = await (await fetch("/api/session", { cache: "no-store" })).json();
+          if (s.authenticated) { $("adminDashboard").classList.remove("hidden"); fillAdminForm(); setAdminMode(true); }
+          else $("adminLoginBox").classList.remove("hidden");
+        } catch { $("adminLoginBox").classList.remove("hidden"); }
+      }
+    })();
   </script>
 </body>
 </html>

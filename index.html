@@ -44,6 +44,7 @@
       z-index: 0;
       mix-blend-mode: lighten;
       transition: opacity 0.25s ease;
+      will-change: transform;
     }
 
     body.admin-open #dmplay-logo-bg {
@@ -257,7 +258,7 @@
       color: var(--muted);
     }
 
-    /* Admin Panel — Solid surface without heavy blur for smooth 60fps scrolling */
+    /* Admin Panel — Solid surface for smooth scrolling */
     .admin-wrap {
       margin-top: 28px;
       background: #101014;
@@ -534,8 +535,8 @@
         <div class="field">
           <label for="inLogoCount">Floating background logos count (0 – 80)</label>
           <div class="range-row">
-            <input type="range" id="inLogoCountRange" min="0" max="80" step="1" value="24" />
-            <input type="number" id="inLogoCount" min="0" max="80" step="1" value="24" />
+            <input type="range" id="inLogoCountRange" min="0" max="80" step="1" value="20" />
+            <input type="number" id="inLogoCount" min="0" max="80" step="1" value="20" />
           </div>
         </div>
         <div class="form-grid">
@@ -574,7 +575,7 @@
       buttonNote: "Use the official invitation link to get started.",
       linksHeading: "OFFICIAL LINKS & COMMUNITY",
       logoUrl: "",
-      logoCount: 24,
+      logoCount: 20,
       buttons: [
         { title: "Official Telegram Discussion", subtitle: "Join our active community channel", url: "https://t.me" }
       ],
@@ -700,7 +701,6 @@
       wrap.appendChild(frag);
     }
 
-    // Single delegated listener on customButtonsEditor for smooth input & removal
     $("customButtonsEditor").addEventListener("input", (e) => {
       const field = e.target.dataset.field;
       if (!field) return;
@@ -717,7 +717,6 @@
       renderButtonsEditor();
     });
 
-    // Live sync between slider, number input, and background canvas
     function handleLogoCountChange(rawVal) {
       const count = clampCount(rawVal);
       state.logoCount = count;
@@ -917,17 +916,19 @@
       window.location.href = window.location.pathname;
     });
 
-    /* Floating & Bouncing Mini-Logos Canvas */
+    /* Option B: Floating Logos That Shatter Into D-M-P-L-A-Y Letters & Reform on Collision */
     (function () {
       const canvas = $("dmplay-logo-bg");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
 
+      const LETTERS = ["D", "M", "P", "L", "A", "Y"];
       const img = new Image();
       let currentSrc = "";
       let paused = false;
       let rafId = null;
       let previewTimer = null;
+      let lastTime = performance.now();
 
       function syncLogoSource() {
         const raw = getComputedStyle(document.documentElement)
@@ -956,64 +957,202 @@
       resize();
 
       const items = [];
+      const sparks = [];
 
       function createParticle() {
-        const r = (w < 640 ? 20 : 26) + Math.random() * 14;
+        const r = (w < 640 ? 22 : 28) + Math.random() * 12;
         const x = r + Math.random() * Math.max(10, w - r * 2);
         const y = r + Math.random() * Math.max(10, h - r * 2);
-        const speed = 0.45 + Math.random() * 0.7;
+        const speed = 0.5 + Math.random() * 0.65;
         const angle = Math.random() * Math.PI * 2;
         return {
           x, y, r,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.012,
-          alpha: 0.3 + Math.random() * 0.3
+          rot: (Math.random() - 0.5) * 0.4,
+          vrot: (Math.random() - 0.5) * 0.008,
+          alpha: 0.42 + Math.random() * 0.25,
+          shatterTimer: 0,
+          shatterDuration: 1.55,
+          cooldown: 0,
+          shards: []
         };
+      }
+
+      function shatterItem(item, impactNx, impactNy) {
+        if (item.shatterTimer > 0 || item.cooldown > 0) return;
+        item.shatterTimer = item.shatterDuration;
+        item.cooldown = 2.1;
+
+        const spread = item.r * 0.34;
+        item.shards = LETTERS.map((char, idx) => {
+          const slotOffset = (idx - 2.5) * spread;
+          const burstAngle = Math.atan2(impactNy, impactNx) + (idx - 2.5) * 0.52 + (Math.random() - 0.5) * 0.35;
+          const burstSpeed = 2.6 + Math.random() * 2.4;
+          return {
+            char,
+            ox: slotOffset,
+            oy: 0,
+            vx: Math.cos(burstAngle) * burstSpeed,
+            vy: Math.sin(burstAngle) * burstSpeed,
+            rot: 0,
+            vrot: (Math.random() - 0.5) * 0.22,
+            isRed: idx >= 2 // D, M in gold; P, L, A, Y in fiery red-gold matching brand
+          };
+        });
+
+        // Subtle fiery sparks on collision
+        if (sparks.length < 70) {
+          for (let s = 0; s < 6; s++) {
+            const a = Math.random() * Math.PI * 2;
+            const sp = 1.5 + Math.random() * 3;
+            sparks.push({
+              x: item.x,
+              y: item.y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              life: 0.45 + Math.random() * 0.25,
+              maxLife: 0.7,
+              gold: s % 2 === 0
+            });
+          }
+        }
       }
 
       function setCount(target) {
         const count = clampCount(target);
         while (items.length < count) items.push(createParticle());
         if (items.length > count) items.length = count;
-        if (paused) drawFrame();
+        if (paused) drawStaticFrame();
       }
 
-      function drawFrame() {
-        ctx.clearRect(0, 0, w, h);
-        if (!items.length || !img.complete || img.naturalWidth === 0) return;
+      function getDrawSize(item) {
+        const ratio = (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)
+          ? Math.min(2.2, Math.max(0.6, img.naturalWidth / img.naturalHeight))
+          : 1;
+        const drawH = item.r * 2;
+        const drawW = drawH * ratio;
+        return { drawW, drawH };
+      }
 
-        for (let i = 0; i < items.length; i++) {
-          const a = items[i];
+      function drawItem(a) {
+        const { drawW, drawH } = getDrawSize(a);
+
+        if (a.shatterTimer <= 0) {
+          if (img.complete && img.naturalWidth > 0) {
+            ctx.save();
+            ctx.globalAlpha = a.alpha;
+            ctx.translate(a.x, a.y);
+            ctx.rotate(a.rot);
+            ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+            ctx.restore();
+          }
+          return;
+        }
+
+        // Progress: 1 -> 0 (first half explodes outward, second half smoothly reforms)
+        const progress = 1 - a.shatterTimer / a.shatterDuration;
+        const reformFactor = progress > 0.48 ? Math.pow((progress - 0.48) / 0.52, 2) : 0;
+        const logoFadeIn = progress > 0.72 ? (progress - 0.72) / 0.28 : 0;
+
+        if (logoFadeIn > 0 && img.complete && img.naturalWidth > 0) {
           ctx.save();
-          ctx.globalAlpha = a.alpha;
+          ctx.globalAlpha = a.alpha * logoFadeIn;
           ctx.translate(a.x, a.y);
           ctx.rotate(a.rot);
-          ctx.drawImage(img, -a.r, -a.r, a.r * 2, a.r * 2);
+          ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
           ctx.restore();
+        }
+
+        const fontSize = Math.max(15, Math.round(a.r * 0.72));
+        ctx.save();
+        ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (let k = 0; k < a.shards.length; k++) {
+          const sh = a.shards[k];
+          const lx = a.x + sh.ox;
+          const ly = a.y + sh.oy;
+
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (a.alpha + 0.35) * (1 - logoFadeIn * 0.85));
+          ctx.translate(lx, ly);
+          ctx.rotate(sh.rot * (1 - reformFactor));
+
+          ctx.shadowColor = sh.isRed ? "rgba(220, 38, 38, 0.85)" : "rgba(234, 179, 8, 0.85)";
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = sh.isRed ? "#ef4444" : "#facc15";
+          ctx.fillText(sh.char, 0, 0);
+
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "#fef08a";
+          ctx.strokeText(sh.char, 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function drawStaticFrame() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < items.length; i++) {
+          items[i].shatterTimer = 0;
+          drawItem(items[i]);
         }
       }
 
-      function step() {
+      function step(now) {
         if (paused) {
           rafId = null;
           return;
         }
 
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const frameScale = dt * 60;
+
         ctx.clearRect(0, 0, w, h);
 
         for (let i = 0; i < items.length; i++) {
           const a = items[i];
-          a.x += a.vx;
-          a.y += a.vy;
-          a.rot += a.vrot;
+          if (a.cooldown > 0) a.cooldown = Math.max(0, a.cooldown - dt);
+
+          a.x += a.vx * frameScale;
+          a.y += a.vy * frameScale;
+          a.rot += a.vrot * frameScale;
 
           if (a.x - a.r < 0) { a.x = a.r; a.vx = Math.abs(a.vx); }
           if (a.x + a.r > w) { a.x = w - a.r; a.vx = -Math.abs(a.vx); }
           if (a.y - a.r < 0) { a.y = a.r; a.vy = Math.abs(a.vy); }
           if (a.y + a.r > h) { a.y = h - a.r; a.vy = -Math.abs(a.vy); }
 
+          // Update shattered D-M-P-L-A-Y letter shards
+          if (a.shatterTimer > 0) {
+            a.shatterTimer = Math.max(0, a.shatterTimer - dt);
+            const progress = 1 - a.shatterTimer / a.shatterDuration;
+            const spread = a.r * 0.34;
+
+            for (let k = 0; k < a.shards.length; k++) {
+              const sh = a.shards[k];
+              if (progress < 0.48) {
+                // Outward explosion with smooth air drag
+                sh.ox += sh.vx * frameScale;
+                sh.oy += sh.vy * frameScale;
+                sh.vx *= Math.pow(0.93, frameScale);
+                sh.vy *= Math.pow(0.93, frameScale);
+                sh.rot += sh.vrot * frameScale;
+              } else {
+                // Smooth magnetic pull back to spelled D-M-P-L-A-Y formation
+                const targetX = (k - 2.5) * spread;
+                const ease = 1 - Math.pow(0.84, frameScale);
+                sh.ox += (targetX - sh.ox) * ease;
+                sh.oy += (0 - sh.oy) * ease;
+                sh.rot *= Math.pow(0.84, frameScale);
+              }
+            }
+          }
+
+          // Collision detection between floating logos
           for (let j = i + 1; j < items.length; j++) {
             const b = items[j];
             const dx = b.x - a.x;
@@ -1040,28 +1179,45 @@
                 b.vy -= dot * ny;
                 a.vrot = -a.vrot;
                 b.vrot = -b.vrot;
+
+                shatterItem(a, -nx, -ny);
+                shatterItem(b, nx, ny);
               }
             }
           }
 
-          if (img.complete && img.naturalWidth > 0) {
-            ctx.save();
-            ctx.globalAlpha = a.alpha;
-            ctx.translate(a.x, a.y);
-            ctx.rotate(a.rot);
-            ctx.drawImage(img, -a.r, -a.r, a.r * 2, a.r * 2);
-            ctx.restore();
-          }
+          drawItem(a);
         }
+
+        // Render & update collision sparks
+        for (let s = sparks.length - 1; s >= 0; s--) {
+          const sp = sparks[s];
+          sp.life -= dt;
+          if (sp.life <= 0) {
+            sparks.splice(s, 1);
+            continue;
+          }
+          sp.x += sp.vx * frameScale;
+          sp.y += sp.vy * frameScale;
+          ctx.save();
+          ctx.globalAlpha = sp.life / sp.maxLife;
+          ctx.fillStyle = sp.gold ? "#facc15" : "#ef4444";
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
         rafId = requestAnimationFrame(step);
       }
 
       function setPaused(nextPaused) {
         paused = nextPaused;
         if (!paused && !rafId) {
+          lastTime = performance.now();
           rafId = requestAnimationFrame(step);
         } else if (paused) {
-          drawFrame();
+          drawStaticFrame();
         }
       }
 
@@ -1073,10 +1229,10 @@
         previewTimer = setTimeout(() => {
           document.body.classList.add("admin-open");
           setPaused(true);
-        }, 2500);
+        }, 3200);
       }
 
-      img.onload = () => { if (paused) drawFrame(); };
+      img.onload = () => { if (paused) drawStaticFrame(); };
 
       window.dmplayBg = { setCount, setPaused, syncLogoSource, pulsePreview };
 

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DMPlay Official Portal</title>
+  <link id="siteFavicon" rel="icon" href="/api/logo" />
+  <link id="siteAppleIcon" rel="apple-touch-icon" href="/api/logo" />
   <style id="base-styles">
     :root {
       --bg: #070709;
@@ -504,7 +506,7 @@
 
       <div class="admin-group">
         <h3>DMPlay logo</h3>
-        <p class="admin-sub">Upload your header logo image (PNG, JPG, SVG or WebP; max 2 MB).</p>
+        <p class="admin-sub">Upload your header &amp; browser tab logo image (PNG, JPG, SVG or WebP; max 2 MB).</p>
         <div class="btn-row">
           <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
           <button class="btn-admin btn-dark" id="uploadLogoBtn" type="button">Upload logo</button>
@@ -625,6 +627,8 @@
       const logoBox = $("brandLogoBox");
       if (state.logoUrl) {
         logoBox.innerHTML = `<img src="${escapeHtml(state.logoUrl)}" alt="${escapeHtml(state.brandName)} logo" />`;
+        $("siteFavicon").href = state.logoUrl;
+        $("siteAppleIcon").href = state.logoUrl;
       } else {
         logoBox.textContent = (state.brandName || "DM").slice(0, 2).toUpperCase();
       }
@@ -914,9 +918,7 @@
       window.location.href = window.location.pathname;
     });
 
-    /* Zero-Lag 90Hz/120Hz+ Luxury King's Crown Engine:
-       - All blur, glow, and gradients pre-baked into cached offscreen sprites (zero per-frame filter/shadow overhead)
-       - Runs smoothly at 90Hz/120Hz+ even at 50–60 crowns */
+    /* Zero-Lag 90Hz/120Hz+ Luxury King's Crown Engine */
     (function () {
       const canvas = $("dmplay-logo-bg");
       if (!canvas) return;
@@ -928,7 +930,6 @@
       let previewTimer = null;
       let lastTime = performance.now();
 
-      // 1. Pre-baked sharp + blurred crown sprites (eliminates expensive per-frame ctx.filter)
       const SPRITE_SIZE = 180;
       const crownSharp = document.createElement("canvas");
       const crownBlurred = document.createElement("canvas");
@@ -1036,7 +1037,6 @@
         drawJewel(cx + 38, 125.5, 2.6, 2.6, true);
         cCtx.restore();
 
-        // Bake blurred version once so materialization never calls ctx.filter during animation
         const bCtx = crownBlurred.getContext("2d");
         bCtx.clearRect(0, 0, s, s);
         if ("filter" in bCtx) {
@@ -1049,7 +1049,6 @@
         }
       }
 
-      // 2. Pre-baked smoldering fire letter sprites (eliminates per-frame shadowBlur & gradients)
       const letterSprites = {};
       function buildLetterSprites() {
         const size = 64;
@@ -1086,7 +1085,6 @@
 
       let w = 0, h = 0;
       function resize() {
-        // Keep background canvas at 1x CSS pixels for maximum 90Hz/120Hz throughput
         w = window.innerWidth;
         h = window.innerHeight;
         canvas.width = w;
@@ -1128,7 +1126,7 @@
 
         item.phase = "reforming";
         item.reformElapsed = 0;
-        item.cooldown = 3.2; // prevents chain-reaction stutter when 40+ crowns are active
+        item.cooldown = 3.2;
 
         const spread = item.r * 0.44;
         const baseAngle = Math.atan2(impactNy, impactNx);
@@ -1191,7 +1189,6 @@
           const scale = 0.84 + eased * 0.16;
           ctx.scale(scale, scale);
 
-          // Ultra-fast crossfade from pre-blurred sprite to crisp sprite (zero ctx.filter lag)
           if (eased < 0.85) {
             ctx.globalAlpha = a.alpha * (1 - eased * 0.7) * Math.min(1, eased * 2.2);
             ctx.drawImage(crownBlurred, -half, -half, drawSize, drawSize);

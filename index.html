@@ -1,279 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b19">
-<title>DMPlay | Official Portal</title>
-<style id="siteStyles">
-:root{--bg:#080b19;--panel:#111a35;--text:#f5f7ff;--muted:#aab4d1;--line:rgba(157,177,255,.18);--accent:#8b5cf6;--accent2:#22d3ee;--radius:20px}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(124,58,237,.3),transparent 36%),radial-gradient(ellipse at 88% 18%,rgba(6,182,212,.2),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(59,130,246,.16),transparent 42%),var(--bg);background-size:cover;background-position:center;background-attachment:fixed;padding:26px 16px 40px}
-.wrap{width:min(980px,100%);margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:21px;box-shadow:0 8px 28px #22d3ee35;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em;margin-top:3px}.top-pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
-.hero{text-align:center;padding:40px 22px 30px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#161e3ddd,#0c1124dd);box-shadow:0 24px 80px #0005;position:relative;overflow:hidden;background-color:var(--panel)}
-.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:color-mix(in srgb,var(--accent) 20%,transparent);filter:blur(60px);top:-210px;left:calc(50% - 160px);pointer-events:none}
-.eyebrow{color:var(--accent2);font-size:11px;font-weight:850;letter-spacing:.22em;position:relative}
-h1{font-size:clamp(32px,6vw,56px);line-height:1.08;margin:15px 0 13px;letter-spacing:-.04em;position:relative}
-.gradient{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro{color:var(--muted);max-width:650px;margin:0 auto 25px;line-height:1.75;font-size:15px;position:relative}
-.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:14px;color:white;text-decoration:none;font-weight:850;background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 12px 30px #6366f147;transition:.2s;position:relative}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.note{color:var(--muted);font-size:11px;margin-top:13px}
-.section-title{text-align:center;margin:34px 0 15px;font-size:13px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.link-card{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:var(--text);border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 90%,transparent);padding:17px;border-radius:17px;transition:.2s}
-.link-card:hover{transform:translateY(-3px);border-color:var(--accent2)}
-.link-icon{flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 20%,transparent);font-size:19px}
-.link-copy{min-width:0}.link-copy strong{display:block;font-size:14px;overflow-wrap:anywhere}.link-copy small{display:block;color:var(--muted);margin-top:4px;font-size:11px;overflow-wrap:anywhere}
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:32px}
-.admin-entry{color:inherit;text-decoration:none;opacity:.6;margin-left:8px}.admin-entry:hover{opacity:1}
-#adminView{display:none}.admin-shell{max-width:850px;margin:22px auto;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel);box-shadow:0 20px 60px #0005}
-.admin-shell h2{margin:0 0 6px}.admin-shell p{color:var(--muted);font-size:13px;line-height:1.6}.notice{padding:12px 14px;border:1px solid #eab30855;border-radius:12px;background:#eab30812;color:#f5d879!important}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;font-weight:750;margin:0 0 6px}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);background:#090f23;font:inherit;font-size:13px;outline:none}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent2)}.field textarea{min-height:78px;resize:vertical}
-.link-editor{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#0c1329}
-.link-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}
-.link-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.admin-btn{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(100deg,var(--accent),#4f8df7)}
-.admin-btn.secondary{background:#293653}.admin-btn.danger{background:#8f3345}.admin-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-.status{min-height:20px;color:#a5f3c5!important}.small-help{font-size:11px!important}
-@media(max-width:650px){body{padding:17px 12px 28px}.topbar{margin-bottom:20px}.hero{padding:30px 15px 25px}.links{grid-template-columns:1fr}.admin-grid,.link-fields{grid-template-columns:1fr}.admin-shell{padding:17px}}
-/* CUSTOM_CSS_START */
-CUSTOM_CSS_PLACEHOLDER
-/* CUSTOM_CSS_END */
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="topbar">
-  <div class="brand"><div class="logo" id="logoMark">D</div><div><span id="brandName">DMPLAY</span><small id="brandTagline">OFFICIAL COMMUNITY PORTAL</small></div></div>
-  <div class="top-pill" id="topPill">✦ Official links</div>
-</header>
-<main id="publicView">
-  <section class="hero">
-    <div class="eyebrow" id="eyebrow">WELCOME TO DMPLAY</div>
-    <h1 id="headline">Play Your Way.<br><span class="gradient">Stay Connected.</span></h1>
-    <p class="intro" id="description">Register through our official invitation link and follow our community channels for updates, announcements and support.</p>
-    <a class="primary" id="registerBtn" href="https://www.dmplay20.com/#/register?invitationCode=78466101175" target="_blank" rel="noopener noreferrer"><span id="buttonText">REGISTER NOW</span><span aria-hidden="true">↗</span></a>
-    <div class="note" id="noteText">Use the official invitation link above to get started.</div>
-  </section>
-  <div class="section-title" id="linksHeading">Connect with our community</div>
-  <section class="links" id="linksContainer"></section>
-</main>
-
-<main id="adminView">
-<div class="admin-shell">
-  <h2>Website editor</h2>
-  <p>Edit your landing page, manage as many links as you need, and customize the visual style. Use <b>Download updated HTML</b> to publish your changes to Cloudflare Pages.</p>
-  <p class="notice"><b>Cloudflare static-site note:</b> edits in this admin screen are a local preview in your browser. They do not automatically change the live site for visitors. After editing, download the updated HTML and upload/replace your site's HTML file in Cloudflare Pages. This static file does not include secure admin login or shared database storage.</p>
-
-  <h3>Brand and content</h3>
-  <div class="admin-grid">
-    <div class="field"><label for="brand">Brand name</label><input id="brand"></div>
-    <div class="field"><label for="tagline">Small brand tagline</label><input id="tagline"></div>
-    <div class="field"><label for="logoText">Logo text (used if no image)</label><input id="logoText" maxlength="4"></div>
-    <div class="field"><label for="logoImage">Logo image URL (optional)</label><input id="logoImage" type="url" placeholder="https://example.com/logo.png"></div>
-    <div class="field"><label for="topPill">Top-right label</label><input id="topPill"></div>
-    <div class="field"><label for="eyebrowField">Small hero heading</label><input id="eyebrowField"></div>
-    <div class="field"><label for="headline">Main headline (use | to split lines)</label><input id="headlineField"></div>
-    <div class="field"><label for="buttonTextField">Register button text</label><input id="buttonTextField"></div>
-  </div>
-  <div class="field"><label for="description">Main description</label><textarea id="descriptionField"></textarea></div>
-  <div class="admin-grid">
-    <div class="field"><label for="registerUrl">Register button URL</label><input id="registerUrl" type="url"></div>
-    <div class="field"><label for="note">Text below register button</label><input id="note"></div>
-  </div>
-
-  <h3>Links manager</h3>
-  <p class="small-help">Add any links you want. Each card has an icon, title, description and destination URL. Leave a URL blank to hide that card from the public page.</p>
-  <div class="field"><label for="linksHeadingField">Links section heading</label><input id="linksHeadingField"></div>
-  <div id="linkEditors"></div>
-  <button class="admin-btn secondary" type="button" id="addLink">＋ Add another link</button>
-
-  <h3>Appearance</h3>
-  <div class="admin-grid">
-    <div class="field"><label for="backgroundColor">Page background color</label><input id="backgroundColor" type="color"></div>
-    <div class="field"><label for="panelColor">Card / hero background color</label><input id="panelColor" type="color"></div>
-    <div class="field"><label for="textColor">Main text color</label><input id="textColor" type="color"></div>
-    <div class="field"><label for="mutedColor">Secondary text color</label><input id="mutedColor" type="color"></div>
-    <div class="field"><label for="accentColor">Primary accent color</label><input id="accentColor" type="color"></div>
-    <div class="field"><label for="accent2Color">Secondary accent color</label><input id="accent2Color" type="color"></div>
-    <div class="field"><label for="borderRadius">Card corner roundness</label><input id="borderRadius" type="range" min="0" max="36" value="20"></div>
-    <div class="field"><label for="backgroundImage">Background image URL (optional)</label><input id="backgroundImage" type="url" placeholder="https://example.com/background.jpg"></div>
-  </div>
-  <div class="field"><label for="customCss">Custom CSS (optional – advanced)</label><textarea id="customCss" placeholder="Example: .hero { max-width: 800px; margin-inline: auto; }"></textarea></div>
-  <div class="field"><label for="footerText">Footer text</label><input id="footerText"></div>
-  <div class="btn-row">
-    <button class="admin-btn" type="button" id="previewSave">Save local preview</button>
-    <button class="admin-btn" type="button" id="downloadHtml">Download updated HTML</button>
-    <button class="admin-btn secondary" type="button" id="previewPage">View landing page</button>
-    <button class="admin-btn secondary" type="button" id="resetDefaults">Reset defaults</button>
-  </div>
-  <p class="status" id="status" aria-live="polite"></p>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>DMPlay Official</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--text:#fff;--muted:#b9b2a4;--gold:#d6ad50;--red:#b20b12;--line:#40372a;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4a080b 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1080px,calc(100% - 28px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:900;letter-spacing:.12em}.logo{width:54px;height:54px;border-radius:14px;background:#1b1b1b;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:22px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain}.tag{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--gold);font-size:12px}
+.hero{text-align:center;padding:clamp(35px,7vw,76px) 20px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#1a1714ed,#101010f2);box-shadow:0 22px 70px #0009;position:relative;overflow:hidden}
+.kicker{color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.25em;text-transform:uppercase}h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:15px 0;letter-spacing:-.04em}.gold{color:var(--gold)}.desc{max-width:690px;margin:0 auto 25px;color:var(--muted);line-height:1.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:1px solid #f0cc73;color:#120e06;background:linear-gradient(110deg,#a97820,#f4d77c,#b98a32);font-weight:900;padding:14px 25px;border-radius:12px;box-shadow:0 8px 25px #b8873038;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.note{color:var(--muted);font-size:11px;margin-top:13px}
+.section{margin:34px 0 15px;text-align:center;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.custom-btn{display:flex;align-items:center;gap:13px;min-height:76px;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1a1a1a,#101010);color:white;text-decoration:none;transition:.2s}.custom-btn:hover{border-color:var(--gold);transform:translateY(-2px)}.ico{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#342713;color:var(--gold);font-size:19px;flex-shrink:0}.btn-title{font-weight:800}.btn-sub{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+footer{text-align:center;color:#81796c;font-size:11px;padding:30px 0}.admin-shortcut{color:#81796c;margin-left:8px;text-decoration:none}
+#admin{display:none;padding:25px 0 50px}.adminbox{background:#141414;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}.adminbox h2,.adminbox h3{margin:0 0 12px;color:var(--gold)}.hint{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:10px 0}.field label{display:block;color:#d7c9a8;font-size:12px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #4b402d;color:#fff;border-radius:9px;padding:11px;font:inherit;font-size:13px}.field textarea{min-height:75px}.actions{display:flex;flex-wrap:wrap;gap:9px}.action{border:0;border-radius:9px;padding:11px 16px;background:var(--gold);color:#140f05;font-weight:900;cursor:pointer}.action.dark{background:#333;color:white}.action.red{background:#8d1117;color:white}.button-edit{padding:14px;border:1px solid #51452f;border-radius:12px;margin:12px 0;background:#0d0d0d}.button-edit-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:800}.status{font-size:12px;color:#bde9c4;min-height:20px}.warn{border:1px solid #a77b2e;padding:12px;border-radius:10px;color:#e8ce91;font-size:12px}
+@media(max-width:680px){.buttons{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:10px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo" id="logo"><span>DM</span></div><div><span id="brand">DMPLAY</span><small class="tag" id="tagline">OFFICIAL PORTAL</small></div></div><div class="pill" id="topLabel">✦ OFFICIAL LINKS</div></header>
+<main id="public">
+<section class="hero"><div class="kicker" id="kicker">WELCOME TO DMPLAY</div><h1 id="headline">PLAY YOUR WAY.<br><span class="gold">STAY CONNECTED.</span></h1><p class="desc" id="description">Register using our official invitation link and explore our community links below.</p><a class="btn" id="register" href="https://www.dmplay20.com/#/register?invitationCode=78466101175" target="_blank" rel="noopener noreferrer"><span id="registerText">REGISTER NOW</span> ↗</a><div class="note" id="note">Use the official invitation link to get started.</div></section>
+<div class="section" id="buttonsHeading">OFFICIAL LINKS &amp; COMMUNITY</div><section class="buttons" id="buttons"></section></main>
+<main id="admin">
+<div class="adminbox"><h2>DMPlay Admin Dashboard</h2><p class="hint">Changes publish to the live website when you click Publish. Log in with the admin password configured in Cloudflare.</p><div class="warn">Security: never share your admin password. Only trusted people should have access.</div></div>
+<div class="adminbox"><h3>Brand &amp; content</h3><div class="grid">
+<div class="field"><label>Brand name</label><input id="fBrand"></div><div class="field"><label>Tagline</label><input id="fTagline"></div>
+<div class="field"><label>Top-right label</label><input id="fTopLabel"></div><div class="field"><label>Small hero heading</label><input id="fKicker"></div>
+<div class="field"><label>Main headline (use | for line break)</label><input id="fHeadline"></div><div class="field"><label>Register button text</label><input id="fRegisterText"></div></div>
+<div class="field"><label>Description</label><textarea id="fDescription"></textarea></div>
+<div class="grid"><div class="field"><label>Registration URL</label><input id="fRegisterUrl"></div><div class="field"><label>Small note under button</label><input id="fNote"></div><div class="field"><label>Buttons section heading</label><input id="fButtonsHeading"></div></div>
+<h3>DMPlay logo</h3><div class="field"><label>Upload logo image (PNG, JPG, SVG or WebP; max 2 MB)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div><p class="hint">The logo is stored in Cloudflare R2. Uploading a new logo replaces the previous one.</p>
 </div>
+<div class="adminbox"><h3>Custom buttons manager</h3><p class="hint">Add as many buttons as you need. Set exactly where each button sends visitors.</p><div id="buttonEditors"></div><div class="actions"><button class="action dark" id="addButton" type="button">＋ Add button</button></div></div>
+<div class="adminbox"><h3>Colors &amp; appearance</h3><div class="grid">
+<div class="field"><label>Background</label><input id="fBg" type="color"></div><div class="field"><label>Card background</label><input id="fPanel" type="color"></div>
+<div class="field"><label>Main text</label><input id="fText" type="color"></div><div class="field"><label>Secondary text</label><input id="fMuted" type="color"></div>
+<div class="field"><label>Gold</label><input id="fGold" type="color"></div><div class="field"><label>Red</label><input id="fRed" type="color"></div></div>
+<div class="field"><label>Custom CSS (advanced)</label><textarea id="fCss" placeholder=".hero { border-width: 2px; }"></textarea></div>
+<div class="actions"><button class="action" id="publish" type="button">Publish changes</button><button class="action dark" id="preview" type="button">Preview changes</button><button class="action red" id="logout" type="button">Log out</button></div><p class="status" id="status" aria-live="polite"></p></div>
 </main>
-<footer><span id="footerText">© DMPlay · Official Portal</span><a class="admin-entry" href="?admin=1" id="adminLink">Admin</a></footer>
-</div>
-
-<script id="siteConfig">
-const SITE_CONFIG = {
-  brand:"DMPLAY", tagline:"OFFICIAL COMMUNITY PORTAL", logoText:"D", logoImage:"",
-  topPill:"✦ Official links", eyebrow:"WELCOME TO DMPLAY",
-  headline:"Play Your Way.|Stay Connected.",
-  description:"Register through our official invitation link and follow our community channels for updates, announcements and support.",
-  buttonText:"REGISTER NOW",
-  registerUrl:"https://www.dmplay20.com/#/register?invitationCode=78466101175",
-  note:"Use the official invitation link above to get started.",
-  linksHeading:"Connect with our community",
-  links:[
-    {icon:"✈",title:"Telegram Channel",description:"News and announcements",url:"https://t.me/yourchannel"},
-    {icon:"◎",title:"Community Link",description:"Join our community",url:""}
-  ],
-  backgroundColor:"#080b19",panelColor:"#111a35",textColor:"#f5f7ff",mutedColor:"#aab4d1",
-  accentColor:"#8b5cf6",accent2Color:"#22d3ee",borderRadius:20,backgroundImage:"",
-  customCss:"",footerText:"© DMPlay · Official Portal"
-};
-</script>
+<footer id="footer">© DMPlay · Official Portal <a class="admin-shortcut" href="?admin=1">Admin</a></footer></div>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const clone = value => JSON.parse(JSON.stringify(value));
-  let config = clone(SITE_CONFIG);
-  let adminLinks = [];
-  const fieldMap = {
-    brand:"brand",tagline:"tagline",logoText:"logoText",logoImage:"logoImage",topPill:"topPill",
-    eyebrow:"eyebrowField",headline:"headlineField",buttonText:"buttonTextField",
-    description:"descriptionField",registerUrl:"registerUrl",note:"note",
-    linksHeading:"linksHeadingField",backgroundColor:"backgroundColor",panelColor:"panelColor",
-    textColor:"textColor",mutedColor:"mutedColor",accentColor:"accentColor",
-    accent2Color:"accent2Color",borderRadius:"borderRadius",backgroundImage:"backgroundImage",
-    customCss:"customCss",footerText:"footerText"
-  };
-  function safeUrl(url) {
-    const value=String(url||"").trim();
-    if (!value) return "";
-    try { const parsed=new URL(value,location.href); return ["http:","https:"].includes(parsed.protocol)?value:""; }
-    catch { return ""; }
-  }
-  function apply() {
-    document.title=(config.brand||"Landing Page")+" | Official Portal";
-    $("brandName").textContent=config.brand;
-    $("brandTagline").textContent=config.tagline;
-    $("topPill").textContent=config.topPill;
-    $("eyebrow").textContent=config.eyebrow;
-    $("description").textContent=config.description;
-    $("buttonText").textContent=config.buttonText;
-    $("noteText").textContent=config.note;
-    $("linksHeading").textContent=config.linksHeading;
-    $("registerBtn").href=safeUrl(config.registerUrl)||"#";
-    $("footerText").textContent=config.footerText;
-    const logo=$("logoMark");
-    logo.replaceChildren();
-    if (safeUrl(config.logoImage)) {
-      const img=document.createElement("img"); img.src=safeUrl(config.logoImage); img.alt=config.brand+" logo";
-      img.onerror=()=>{logo.textContent=config.logoText||"D";}; logo.append(img);
-    } else logo.textContent=config.logoText||"D";
-    const headline=$("headline"); headline.replaceChildren();
-    String(config.headline||"").split("|").forEach((line,i)=>{
-      if(i) headline.append(document.createElement("br"));
-      const span=document.createElement("span");
-      if(i===String(config.headline||"").split("|").length-1) span.className="gradient";
-      span.textContent=line; headline.append(span);
-    });
-    const links=$("linksContainer"); links.replaceChildren();
-    (config.links||[]).filter(item=>safeUrl(item.url)).forEach(item=>{
-      const a=document.createElement("a"); a.className="link-card"; a.href=safeUrl(item.url);
-      a.target="_blank"; a.rel="noopener noreferrer";
-      const icon=document.createElement("span"); icon.className="link-icon"; icon.textContent=item.icon||"↗";
-      const copy=document.createElement("span"); copy.className="link-copy";
-      const title=document.createElement("strong"); title.textContent=item.title||"Open link";
-      const desc=document.createElement("small"); desc.textContent=item.description||"";
-      copy.append(title,desc); a.append(icon,copy); links.append(a);
-    });
-    const root=document.documentElement.style;
-    root.setProperty("--bg",config.backgroundColor);root.setProperty("--panel",config.panelColor);
-    root.setProperty("--text",config.textColor);root.setProperty("--muted",config.mutedColor);
-    root.setProperty("--accent",config.accentColor);root.setProperty("--accent2",config.accent2Color);
-    root.setProperty("--radius",Number(config.borderRadius||20)+"px");
-    document.body.style.backgroundImage=config.backgroundImage
-      ? `linear-gradient(#080b1980,#080b1980),url("${safeUrl(config.backgroundImage)}")` : "";
-    document.body.style.backgroundColor=config.backgroundColor;
-    $("siteStyles").textContent=$("siteStyles").textContent.replace(/\/\* CUSTOM_CSS_START \*\/[\s\S]*?\/\* CUSTOM_CSS_END \*\//,
-      "/* CUSTOM_CSS_START */\n"+(config.customCss||"")+"\n/* CUSTOM_CSS_END */");
-    // Re-apply CSS variable values after restoring the style element.
-    root.setProperty("--bg",config.backgroundColor);root.setProperty("--panel",config.panelColor);
-    root.setProperty("--text",config.textColor);root.setProperty("--muted",config.mutedColor);
-    root.setProperty("--accent",config.accentColor);root.setProperty("--accent2",config.accent2Color);
-  }
-  function renderLinkEditors() {
-    const host=$("linkEditors"); host.replaceChildren();
-    adminLinks.forEach((item,index)=>{
-      const card=document.createElement("div"); card.className="link-editor";
-      const head=document.createElement("div"); head.className="link-editor-head";
-      const label=document.createElement("span"); label.textContent="Link "+(index+1);
-      const remove=document.createElement("button"); remove.type="button"; remove.className="admin-btn danger"; remove.textContent="Remove";
-      remove.addEventListener("click",()=>{adminLinks.splice(index,1);renderLinkEditors();});
-      head.append(label,remove);
-      const grid=document.createElement("div");grid.className="link-fields";
-      [["icon","Icon / emoji"],["title","Link title"],["description","Short description"],["url","Destination URL"]].forEach(([key,caption])=>{
-        const wrap=document.createElement("div");wrap.className="field";
-        const lab=document.createElement("label");lab.textContent=caption;
-        const input=document.createElement("input");input.value=item[key]||"";input.type=key==="url"?"url":"text";
-        input.placeholder=key==="url"?"https://...":"";
-        input.addEventListener("input",()=>item[key]=input.value);
-        wrap.append(lab,input);grid.append(wrap);
-      });
-      card.append(head,grid);host.append(card);
-    });
-  }
-  function populate() {
-    Object.entries(fieldMap).forEach(([key,id])=>$(id).value=config[key]??"");
-    adminLinks=clone(config.links||[]);renderLinkEditors();
-  }
-  function collect() {
-    Object.entries(fieldMap).forEach(([key,id])=>{
-      const el=$(id); config[key]=key==="borderRadius"?Number(el.value):el.value;
-    });
-    config.links=clone(adminLinks);
-  }
-  function openAdmin() {
-    $("publicView").style.display="none";$("adminView").style.display="block";
-    $("adminLink").style.display="none";populate();
-  }
-  function downloadUpdatedHtml() {
-    collect();
-    if(!safeUrl(config.registerUrl)){ $("status").textContent="Please enter a valid https:// or http:// registration URL.";return; }
-    const source="<!doctype html>\n"+document.documentElement.outerHTML.replace(
-      /const SITE_CONFIG = \{[\s\S]*?\n\};/,
-      "const SITE_CONFIG = "+JSON.stringify(config,null,2)+";"
-    );
-    const blob=new Blob([source],{type:"text/html;charset=utf-8"});
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");
-    a.href=url;a.download="index.html";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
-    $("status").textContent="Updated index.html downloaded. Upload this file to your Cloudflare Pages project to publish the changes.";
-  }
-  $("addLink").addEventListener("click",()=>{adminLinks.push({icon:"↗",title:"New link",description:"",url:""});renderLinkEditors();});
-  $("previewSave").addEventListener("click",()=>{
-    collect();apply();
-    try{localStorage.setItem("dmplayAdminDraft",JSON.stringify(config));$("status").textContent="Preview updated and saved in this browser. Download updated HTML to publish it to Cloudflare.";}
-    catch{$("status").textContent="Preview updated. Browser storage was unavailable; download the HTML to keep your changes.";}
-  });
-  $("downloadHtml").addEventListener("click",downloadUpdatedHtml);
-  $("previewPage").addEventListener("click",()=>{collect();apply();$("adminView").style.display="none";$("publicView").style.display="block";$("adminLink").style.display="";history.replaceState(null,"",location.pathname);});
-  $("resetDefaults").addEventListener("click",()=>{
-    config=clone(SITE_CONFIG);populate();apply();
-    try{localStorage.removeItem("dmplayAdminDraft");}catch{}
-    $("status").textContent="Default settings restored. Download updated HTML if you want to publish the defaults.";
-  });
-  try{
-    const draft=JSON.parse(localStorage.getItem("dmplayAdminDraft")||"null");
-    if(draft&&new URLSearchParams(location.search).get("admin")==="1") config={...config,...draft};
-  }catch{}
-  apply();
-  if(new URLSearchParams(location.search).get("admin")==="1")openAdmin();
-})();
-</script>
-</body>
-</html>
+const DEFAULT={
+ brand:"DMPLAY",tagline:"OFFICIAL PORTAL",topLabel:"✦ OFFICIAL LINKS",kicker:"WELCOME TO DMPLAY",
+ headline:"PLAY YOUR WAY.|STAY CONNECTED.",description:"Register using our official invitation link and explore our community links below.",
+ registerText:"REGISTER NOW",registerUrl:"https://www.dmplay20.com/#/register?invitationCode=78466101175",
+ note:"Use the official invitation link to get started.",buttonsHeading:"OFFICIAL LINKS & COMMUNITY",
+ buttons:[{icon:"✦",title:"Telegram Channel",description:"News and announcements",url:"https://t.me/yourchannel"}],
+ colors:{bg:"#090909",panel:"#151515",text:"#ffffff",muted:"#b9b2a4",gold:"#d6ad50",red:"#b20b12"},css:"",logoUrl:""
+};
+let cfg=structuredClone(DEFAULT),isAdmin=false;
+const $=id=>document.getElementById(id);
+function safeUrl(v){try{let u=new URL(v);return ["https:","http:"].includes(u.protocol)?v:""}catch{return ""}}
+function render(){
+ $("brand").textContent=cfg.brand;$("tagline").textContent=cfg.tagline;$("topLabel").textContent=cfg.topLabel;
+ $("kicker").textContent=cfg.kicker;$("description").textContent=cfg.description;$("registerText").textContent=cfg.registerText;
+ $("register").href=safeUrl(cfg.registerUrl)||"#";$("note").textContent=cfg.note;$("buttonsHeading").textContent=cfg.buttonsHeading;
+ const h=$("headline");h.replaceChildren();cfg.headline.split("|").forEach((t,i)=>{if(i)h.append(document.createElement("br"));let s=document.createElement("span");s.textContent=t;if(i===cfg.headline.split("|").length-1)s.className="gold";h.append(s)});
+ const logo=$("logo");logo.replaceChildren();if(cfg.logoUrl){let im=document.createElement("img");im.src=cfg.logoUrl;im.alt="DMPlay logo";logo.append(im)}else logo.textContent="DM";
+ const host=$("buttons");host.replaceChildren();(cfg.buttons||[]).filter(b=>safeUrl(b.url)).forEach(b=>{let a=document.createElement("a");a.className="custom-btn";a.href=safeUrl(b.url);a.target="_blank";a.rel="noopener noreferrer";let i=document.createElement("span");i.className="ico";i.textContent=b.icon||"↗";let d=document.createElement("span");d.innerHTML="";let strong=document.createElement("span");strong.className="btn-title";strong.textContent=b.title||"Open link";let small=document.createElement("span");small.className="btn-sub";small.textContent=b.description||"";d.append(strong,small);a.append(i,d);host.append(a)});
+ const root=document.documentElement.style;Object.entries(cfg.colors).forEach(([k,v])=>root.setProperty("--"+({bg:"bg",panel:"panel",text:"text",muted:"muted",gold:"gold",red:"red"}[k]),v));
+ document.body.style.background=`radial-gradient(ellipse at 50% -15%, ${cfg.colors.red}55 0, transparent 48%),${cfg.colors.bg}`;
+ let style=$("customStyle");if(!style){style=document.createElement("style");style.id="customStyle";document.head.append(style)}style.textContent=cfg.css||"";
+}
+function setStatus(t){$("status").textContent=t}
+async function api(path,opts={}){let r=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})},credentials:"same-origin"});let data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||"Request failed");return data}
+function fillAdmin(){
+ const map={fBrand:"brand",fTagline:"tagline",fTopLabel:"topLabel",fKicker:"kicker",fHeadline:"headline",fRegisterText:"registerText",fDescription:"description",fRegisterUrl:"registerUrl",fNote:"note",fButtonsHeading:"buttonsHeading",fCss:"css"};
+ Object.entries(map).forEach(([id,k])=>$(id).value=cfg[k]||"");
+ [["fBg","bg"],["fPanel","panel"],["fText","text"],["fMuted","muted"],["fGold","gold"],["fRed","red"]].forEach(([id,k])=>$(id).value=cfg.colors[k]);
+ renderButtonEditors();
+}
+function renderButtonEditors(){
+ let host=$("buttonEditors");host.replaceChildren();
+ cfg.buttons.forEach((b,i)=>{let box=document.createElement("div");box.className="button-edit";
+ let head=document.createElement("div");head.className="button-edit-head";let title=document.createElement("span");title.textContent="Button "+(i+1);
+ let del=document.createElement("button");del.className="action red";del.type="button";del.textContent="Remove";del.onclick=()=>{cfg.buttons.splice(i,1);renderButtonEditors()};head.append(title,del);box.append(head);
+ [["icon","Icon / emoji"],["title","Button title"],["description","Short description"],["url","Destination URL"]].forEach(([k,label])=>{let f=document.createElement("div");f.className="field";let l=document.createElement("label");l.textContent=label;let inp=document.createElement("input");inp.value=b[k]||"";inp.type=k==="url"?"url":"text";inp.oninput=()=>b[k]=inp.value;f.append(l,inp);box.append(f)});host.append(box)});
+}
+function collect(){
+ const map={fBrand:"brand",fTagline:"tagline",fTopLabel:"topLabel",fKicker:"kicker",fHeadline:"headline",fRegisterText:"registerText",fDescription:"description",fRegisterUrl:"registerUrl",fNote:"note",fButtonsHeading:"buttonsHeading",fCss:"css"};
+ Object.entries(map).forEach(([id,k])=>cfg[k]=$(id).value);
+ [["fBg","bg"],["fPanel","panel"],["fText","text"],["fMuted","muted"],["fGold","gold"],["fRed","red"]].forEach(([id,k])=>cfg.colors[k]=$(id).value);
+}
+async function boot(){
+ render();
+ if(new URLSearchParams(location.search).get("admin")!=="1")return;
+ $("public").style.display="none";$("admin").style.display="block";$("footer").style.display="none";
+ try{
+   let session=await api("session");
+   if(!session.authenticated){let password=prompt("Enter DMPlay admin password");if(password===null){location.href="/";return}await api("login",{method:"POST",body:JSON.stringify({password})})}
+   let data=await api("config");cfg={...DEFAULT,...data.config,colors:{...DEFAULT.colors,...(data.config?.colors||{})},buttons:data.config?.buttons||DEFAULT.buttons};fillAdmin();render();
+ }catch(e){alert("Admin login/load failed: "+e.message);location.href="/"}
+}
+$("addButton").onclick=()=>{cfg.buttons.push({icon:"✦",title:"New button",description:"",url:"https://"});renderButtonEditors()};
+$("preview").onclick=()=>{collect();render();setStatus("Preview updated. Click Publish changes to save it live.")};
+$("publish").onclick=async()=>{try{collect();if(!safeUrl(cfg.registerUrl))throw Error("Enter a valid registration URL.");for(let b of cfg.buttons){if(b.url&&!safeUrl(b.url))throw Error("Each button URL must start with http:// or https://.")}await api("config",{method:"PUT",body:JSON.stringify({config:cfg})});render();setStatus("Published! Your live website has been updated.");}catch(e){setStatus("Publish failed: "+e.message)}};
+$("logout").onclick=async()=>{try{await api("logout",{method:"POST",body:"{}"})}finally{location.href="/"}};
+$("logoFile").onchange=async e=>{let file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){setStatus("Logo must be 2 MB or smaller.");return}try{let fd=new FormData();fd.append("file",file);let r=await fetch("/api/logo",{method:"POST",body:fd,credentials:"same-origin"});let d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");cfg.logoUrl=d.url;render();setStatus("Logo uploaded. Click Publish changes to save the logo live.");}catch(err){setStatus("Logo upload failed: "+err.message)}};
+boot();
+</script></body></html>

@@ -1,0 +1,5 @@
+const COOKIE="dmplay_admin";
+const enc=s=>new TextEncoder().encode(s);
+async function sign(secret,payload){const key=await crypto.subtle.importKey("raw",enc(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const sig=await crypto.subtle.sign("HMAC",key,enc(payload));return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+export async function authorized(request,env){if(!env.ADMIN_SESSION_SECRET)return false;const raw=request.headers.get("Cookie")||"";const part=raw.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="));if(!part)return false;const token=part.slice(COOKIE.length+1);const [exp,sig]=token.split(".");if(!exp||!sig||Number(exp)<Date.now())return false;return (await sign(env.ADMIN_SESSION_SECRET,exp))===sig}
+export function unauthorized(){return Response.json({error:"Please log in again."},{status:401})}

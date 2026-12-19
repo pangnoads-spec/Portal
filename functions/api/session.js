@@ -1,0 +1,2 @@
+import {authorized,unauthorized} from "./_auth.js";
+export async function onRequestGet({request,env}){if(!await authorized(request,env))return Response.json({authenticated:false});return Response.json({authenticated:true})}

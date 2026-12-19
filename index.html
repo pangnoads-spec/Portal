@@ -42,7 +42,7 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      mix-blend-mode: lighten;
+      mix-blend-mode: screen;
       transition: opacity 0.25s ease;
       transform: translateZ(0);
       will-change: transform, opacity;
@@ -506,7 +506,7 @@
 
       <div class="admin-group">
         <h3>DMPlay logo</h3>
-        <p class="admin-sub">Upload logo image (PNG, JPG, SVG or WebP; max 2 MB). Uploading a new logo replaces both the header logo and floating background logo.</p>
+        <p class="admin-sub">Upload logo image (PNG, JPG, SVG or WebP; max 2 MB). Rectangular edges are automatically feathered out for the floating background.</p>
         <div class="btn-row">
           <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
           <button class="btn-admin btn-dark" id="uploadLogoBtn" type="button">Upload logo</button>
@@ -536,8 +536,8 @@
         <div class="field">
           <label for="inLogoCount">Floating background logos count (0 – 80)</label>
           <div class="range-row">
-            <input type="range" id="inLogoCountRange" min="0" max="80" step="1" value="18" />
-            <input type="number" id="inLogoCount" min="0" max="80" step="1" value="18" />
+            <input type="range" id="inLogoCountRange" min="0" max="80" step="1" value="14" />
+            <input type="number" id="inLogoCount" min="0" max="80" step="1" value="14" />
           </div>
         </div>
         <div class="form-grid">
@@ -549,7 +549,7 @@
           <div class="field"><label>Red</label><input id="inRed" placeholder="#dc2626" /></div>
         </div>
         <div class="field">
-          <label>Custom CSS (advanced) — Tip: set <code>:root { --bg-logo: url("..."); }</code> to override the floating background image</label>
+          <label>Custom CSS (advanced)</label>
           <textarea id="inCustomCss" placeholder=".hero { border-width: 2px; }"></textarea>
         </div>
 
@@ -576,7 +576,7 @@
       buttonNote: "Use the official invitation link to get started.",
       linksHeading: "OFFICIAL LINKS & COMMUNITY",
       logoUrl: "",
-      logoCount: 18,
+      logoCount: 14,
       buttons: [
         { title: "Official Telegram Discussion", subtitle: "Join our active community channel", url: "https://t.me" }
       ],
@@ -918,20 +918,87 @@
       window.location.href = window.location.pathname;
     });
 
-    /* Native 90Hz/120Hz+ High-Refresh Engine:
-       Collision -> Explode into D-M-P-L-A-Y letters & fade out -> Materialize slowly from blur to sharp */
+    /* Native 90Hz/120Hz+ High-Refresh Engine with Automatic Edge Feathering & Dark Backdrop Removal:
+       - Removes boxy rectangular edges so only the glowing gold/red emblem floats cleanly
+       - Collision -> Explode into D-M-P-L-A-Y letters & fade out -> Materialize slowly from blur to sharp */
     (function () {
       const canvas = $("dmplay-logo-bg");
       if (!canvas) return;
       const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
 
       const LETTERS = ["D", "M", "P", "L", "A", "Y"];
-      const img = new Image();
+      const rawImg = new Image();
+      rawImg.crossOrigin = "anonymous";
+
+      // Offscreen sprite where rectangular borders and dark backdrop are feathered out
+      const spriteCanvas = document.createElement("canvas");
+      const spriteCtx = spriteCanvas.getContext("2d");
+      let spriteReady = false;
       let currentSrc = "";
       let paused = false;
       let rafId = null;
       let previewTimer = null;
       let lastTime = performance.now();
+
+      function buildFeatheredSprite(image) {
+        const sw = Math.min(480, image.naturalWidth || 320);
+        const sh = Math.min(480, image.naturalHeight || 180);
+        spriteCanvas.width = sw;
+        spriteCanvas.height = sh;
+        spriteCtx.clearRect(0, 0, sw, sh);
+        spriteCtx.drawImage(image, 0, 0, sw, sh);
+
+        try {
+          const imgData = spriteCtx.getImageData(0, 0, sw, sh);
+          const data = imgData.data;
+          const cx = sw * 0.5;
+          const cy = sh * 0.5;
+
+          for (let y = 0; y < sh; y++) {
+            const ny = (y - cy) / cy;
+            for (let x = 0; x < sw; x++) {
+              const nx = (x - cx) / cx;
+              // Elliptical distance from center (0 at center, 1 at edge)
+              const dist = Math.hypot(nx, ny);
+              // Smooth oval vignette feather so all 4 rectangular edges dissolve completely
+              const edgeMask = Math.max(0, Math.min(1, (0.94 - dist) / 0.42));
+              const smoothEdge = edgeMask * edgeMask * (3 - 2 * edgeMask);
+
+              const idx = (y * sw + x) * 4;
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+
+              // Boost gold & bright highlights while fading out dark red/black background smoke
+              const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+              const isGold = r > 120 && g > 75 && r > b * 1.4;
+              const lumaMask = isGold
+                ? Math.max(0, Math.min(1, (luma - 28) / 70))
+                : Math.max(0, Math.min(1, (luma - 58) / 115));
+
+              const alphaScale = smoothEdge * lumaMask;
+              data[idx + 3] = Math.round(data[idx + 3] * alphaScale);
+            }
+          }
+          spriteCtx.putImageData(imgData, 0, 0);
+        } catch {
+          // Fallback soft radial mask if cross-origin pixels are restricted
+          spriteCtx.globalCompositeOperation = "destination-in";
+          const grad = spriteCtx.createRadialGradient(sw * 0.5, sh * 0.5, sw * 0.12, sw * 0.5, sh * 0.5, sw * 0.48);
+          grad.addColorStop(0, "rgba(0,0,0,1)");
+          grad.addColorStop(0.65, "rgba(0,0,0,0.75)");
+          grad.addColorStop(1, "rgba(0,0,0,0)");
+          spriteCtx.fillStyle = grad;
+          spriteCtx.fillRect(0, 0, sw, sh);
+          spriteCtx.globalCompositeOperation = "source-over";
+        }
+        spriteReady = true;
+      }
+
+      rawImg.onload = () => {
+        buildFeatheredSprite(rawImg);
+        if (paused) drawStaticFrame();
+      };
 
       function syncLogoSource() {
         const raw = getComputedStyle(document.documentElement)
@@ -943,7 +1010,8 @@
           : (state.logoUrl || "/api/logo?v=" + Math.floor(Date.now() / 60000));
         if (nextSrc && nextSrc !== currentSrc) {
           currentSrc = nextSrc;
-          img.src = nextSrc;
+          spriteReady = false;
+          rawImg.src = nextSrc;
         }
       }
 
@@ -963,27 +1031,26 @@
       const shards = [];
       const sparks = [];
 
-      // Smooth cubic ease-out for blur-to-enhanced materialization
       function easeOutCubic(t) {
         return 1 - Math.pow(1 - t, 3);
       }
 
       function createParticle() {
-        const r = (w < 640 ? 22 : 28) + Math.random() * 10;
+        const r = (w < 640 ? 24 : 32) + Math.random() * 12;
         const x = r * 1.4 + Math.random() * Math.max(10, w - r * 2.8);
         const y = r + Math.random() * Math.max(10, h - r * 2);
-        const speed = 34 + Math.random() * 38; // pixels per second (time-based for 90Hz/120Hz+)
+        const speed = 32 + Math.random() * 34;
         const angle = Math.random() * Math.PI * 2;
         return {
           x, y, r,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          rot: (Math.random() - 0.5) * 0.25,
-          vrot: (Math.random() - 0.5) * 0.28,
-          alpha: 0.55 + Math.random() * 0.25,
-          phase: "idle", // "idle" | "reforming"
+          rot: (Math.random() - 0.5) * 0.22,
+          vrot: (Math.random() - 0.5) * 0.22,
+          alpha: 0.72 + Math.random() * 0.22,
+          phase: "idle",
           reformElapsed: 0,
-          reformDuration: 1.75,
+          reformDuration: 1.85,
           cooldown: 0
         };
       }
@@ -991,12 +1058,10 @@
       function triggerExplosion(item, impactNx, impactNy) {
         if (item.phase !== "idle" || item.cooldown > 0) return;
 
-        // Immediately enter blur-to-enhanced materialization phase
         item.phase = "reforming";
         item.reformElapsed = 0;
-        item.cooldown = 2.4;
+        item.cooldown = 2.5;
 
-        // Spawn independent D-M-P-L-A-Y letters that scatter outward and fade away (no bounce back)
         const spread = item.r * 0.36;
         const baseAngle = Math.atan2(impactNy, impactNx);
 
@@ -1004,7 +1069,7 @@
           if (shards.length >= 160) break;
           const slotOffset = (idx - 2.5) * spread;
           const scatterAngle = baseAngle + (idx - 2.5) * 0.58 + (Math.random() - 0.5) * 0.45;
-          const scatterSpeed = 115 + Math.random() * 135; // px/sec outward scatter
+          const scatterSpeed = 110 + Math.random() * 130;
           shards.push({
             char: LETTERS[idx],
             x: item.x + slotOffset,
@@ -1012,19 +1077,18 @@
             vx: item.vx * 0.35 + Math.cos(scatterAngle) * scatterSpeed,
             vy: item.vy * 0.35 + Math.sin(scatterAngle) * scatterSpeed,
             rot: (Math.random() - 0.5) * 0.3,
-            vrot: (Math.random() - 0.5) * 4.5,
-            size: Math.max(15, Math.round(item.r * 0.74)),
+            vrot: (Math.random() - 0.5) * 4.2,
+            size: Math.max(15, Math.round(item.r * 0.72)),
             life: 1.15 + Math.random() * 0.25,
             maxLife: 1.4,
             isRed: idx >= 2
           });
         }
 
-        // Subtle gold/red collision sparks
-        for (let s = 0; s < 7; s++) {
-          if (sparks.length >= 100) break;
+        for (let s = 0; s < 6; s++) {
+          if (sparks.length >= 90) break;
           const a = Math.random() * Math.PI * 2;
-          const sp = 80 + Math.random() * 140;
+          const sp = 75 + Math.random() * 130;
           sparks.push({
             x: item.x,
             y: item.y,
@@ -1045,16 +1109,16 @@
       }
 
       function getDrawSize(item) {
-        const ratio = (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)
-          ? Math.min(2.2, Math.max(0.6, img.naturalWidth / img.naturalHeight))
+        const ratio = (spriteReady && spriteCanvas.width > 0 && spriteCanvas.height > 0)
+          ? Math.min(2.2, Math.max(0.6, spriteCanvas.width / spriteCanvas.height))
           : 1.77;
-        const drawH = item.r * 2;
+        const drawH = item.r * 2.2;
         const drawW = drawH * ratio;
         return { drawW, drawH };
       }
 
       function drawItem(a) {
-        if (!img.complete || img.naturalWidth === 0) return;
+        if (!spriteReady) return;
         const { drawW, drawH } = getDrawSize(a);
 
         ctx.save();
@@ -1065,28 +1129,19 @@
           const t = Math.min(1, a.reformElapsed / a.reformDuration);
           const eased = easeOutCubic(t);
 
-          // Slowly appear from soft blur (16px -> 0px) and gentle scale-in (0.78 -> 1.0)
           const blurPx = (1 - eased) * 16;
-          const scale = 0.78 + eased * 0.22;
-          const contrast = 1.0 + eased * 0.14;
-          const saturate = 1.0 + eased * 0.18;
+          const scale = 0.76 + eased * 0.24;
 
           ctx.globalAlpha = a.alpha * eased;
           ctx.scale(scale, scale);
-          if ("filter" in ctx) {
-            ctx.filter = blurPx > 0.25
-              ? `blur(${blurPx.toFixed(1)}px) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`
-              : `contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
+          if ("filter" in ctx && blurPx > 0.25) {
+            ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
           }
-          ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+          ctx.drawImage(spriteCanvas, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
           if ("filter" in ctx) ctx.filter = "none";
         } else {
           ctx.globalAlpha = a.alpha;
-          if ("filter" in ctx) {
-            ctx.filter = "contrast(1.14) saturate(1.18)";
-          }
-          ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
-          if ("filter" in ctx) ctx.filter = "none";
+          ctx.drawImage(spriteCanvas, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
         }
 
         ctx.restore();
@@ -1106,7 +1161,6 @@
           return;
         }
 
-        // Uncapped delta-time loop runs natively at 90Hz, 120Hz, 144Hz+
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
 
@@ -1128,20 +1182,19 @@
           a.y += a.vy * dt;
           a.rot += a.vrot * dt;
 
-          const padX = a.r * 1.3;
-          const padY = a.r;
+          const padX = a.r * 1.25;
+          const padY = a.r * 0.95;
           if (a.x - padX < 0) { a.x = padX; a.vx = Math.abs(a.vx); }
           if (a.x + padX > w) { a.x = w - padX; a.vx = -Math.abs(a.vx); }
           if (a.y - padY < 0) { a.y = padY; a.vy = Math.abs(a.vy); }
           if (a.y + padY > h) { a.y = h - padY; a.vy = -Math.abs(a.vy); }
 
-          // Collision detection between idle logos
           for (let j = i + 1; j < items.length; j++) {
             const b = items[j];
             const dx = b.x - a.x;
             const dy = b.y - a.y;
             const dist = Math.hypot(dx, dy);
-            const minDist = (a.r + b.r) * 1.15;
+            const minDist = (a.r + b.r) * 1.1;
 
             if (dist > 0 && dist < minDist) {
               const nx = dx / dist;
@@ -1172,7 +1225,6 @@
           drawItem(a);
         }
 
-        // Update & render scattered D-M-P-L-A-Y letters (scatter outward & fade smoothly)
         const drag = Math.pow(0.28, dt);
         for (let k = shards.length - 1; k >= 0; k--) {
           const sh = shards[k];
@@ -1206,7 +1258,6 @@
           ctx.restore();
         }
 
-        // Update & render collision sparks
         for (let s = sparks.length - 1; s >= 0; s--) {
           const sp = sparks[s];
           sp.life -= dt;
@@ -1248,8 +1299,6 @@
           setPaused(true);
         }, 3500);
       }
-
-      img.onload = () => { if (paused) drawStaticFrame(); };
 
       window.dmplayBg = { setCount, setPaused, syncLogoSource, pulsePreview };
 

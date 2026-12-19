@@ -32,9 +32,9 @@ export async function authorized(request, env) {
 export async function hashPassword(password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const material = await crypto.subtle.importKey("raw", enc(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 210000, hash: "SHA-256" }, material, 256);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, material, 256);
   const toBase64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
-  return { salt: toBase64(salt), hash: toBase64(bits), iterations: 210000 };
+  return { salt: toBase64(salt), hash: toBase64(bits), iterations: 100000 };
 }
 
 export async function verifyPassword(password, record) {
@@ -43,7 +43,7 @@ export async function verifyPassword(password, record) {
     const salt = fromBase64(record.salt);
     const expected = fromBase64(record.hash);
     const material = await crypto.subtle.importKey("raw", enc(password), "PBKDF2", false, ["deriveBits"]);
-    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: record.iterations, hash: "SHA-256" }, material, expected.length * 8);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: Math.min(record.iterations || 100000, 100000), hash: "SHA-256" }, material, expected.length * 8);
     const actual = new Uint8Array(bits);
     if (actual.length !== expected.length) return false;
     let diff = 0;

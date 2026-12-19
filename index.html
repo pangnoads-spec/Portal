@@ -534,8 +534,8 @@
         <div class="field">
           <label for="inLogoCount">Floating gold crowns count (0 – 60)</label>
           <div class="range-row">
-            <input type="range" id="inLogoCountRange" min="0" max="60" step="1" value="14" />
-            <input type="number" id="inLogoCount" min="0" max="60" step="1" value="14" />
+            <input type="range" id="inLogoCountRange" min="0" max="60" step="1" value="18" />
+            <input type="number" id="inLogoCount" min="0" max="60" step="1" value="18" />
           </div>
         </div>
         <div class="form-grid">
@@ -574,7 +574,7 @@
       buttonNote: "Use the official invitation link to get started.",
       linksHeading: "OFFICIAL LINKS & COMMUNITY",
       logoUrl: "",
-      logoCount: 14,
+      logoCount: 18,
       buttons: [
         { title: "Official Telegram Discussion", subtitle: "Join our active community channel", url: "https://t.me" }
       ],
@@ -914,10 +914,9 @@
       window.location.href = window.location.pathname;
     });
 
-    /* Native 90Hz/120Hz+ Luxury King's Crown Engine (Adult 25–40 VIP Aesthetic):
-       - Edge-free brushed 24k gold vector King's Crown with ruby accents (blends 100% into background)
-       - On collision: smooth ember fracture into smoldering gold/crimson D-M-P-L-A-Y letters + rising heat embers
-       - Crown slowly materializes back from soft blur to sharp metallic focus */
+    /* Zero-Lag 90Hz/120Hz+ Luxury King's Crown Engine:
+       - All blur, glow, and gradients pre-baked into cached offscreen sprites (zero per-frame filter/shadow overhead)
+       - Runs smoothly at 90Hz/120Hz+ even at 50–60 crowns */
     (function () {
       const canvas = $("dmplay-logo-bg");
       if (!canvas) return;
@@ -929,120 +928,97 @@
       let previewTimer = null;
       let lastTime = performance.now();
 
-      // Pre-render high-DPI brushed-gold King's Crown sprite once for silky 90Hz/120Hz+ performance
-      const crownSprite = document.createElement("canvas");
-      const cCtx = crownSprite.getContext("2d");
-      const SPRITE_SIZE = 220;
-      crownSprite.width = SPRITE_SIZE;
-      crownSprite.height = SPRITE_SIZE;
+      // 1. Pre-baked sharp + blurred crown sprites (eliminates expensive per-frame ctx.filter)
+      const SPRITE_SIZE = 180;
+      const crownSharp = document.createElement("canvas");
+      const crownBlurred = document.createElement("canvas");
+      crownSharp.width = crownBlurred.width = SPRITE_SIZE;
+      crownSharp.height = crownBlurred.height = SPRITE_SIZE;
 
-      function buildKingCrownSprite() {
+      function buildKingCrownSprites() {
+        const cCtx = crownSharp.getContext("2d");
         const s = SPRITE_SIZE;
         const cx = s * 0.5;
         cCtx.clearRect(0, 0, s, s);
 
         cCtx.save();
-        // Subtle warm ambient gold aura
-        cCtx.shadowColor = "rgba(234, 179, 8, 0.32)";
-        cCtx.shadowBlur = 18;
+        cCtx.shadowColor = "rgba(234, 179, 8, 0.35)";
+        cCtx.shadowBlur = 14;
 
-        // Metallic 24k Gold Gradient
-        const goldGrad = cCtx.createLinearGradient(cx - 72, 42, cx + 72, 168);
+        const goldGrad = cCtx.createLinearGradient(cx - 58, 34, cx + 58, 138);
         goldGrad.addColorStop(0, "#fef08a");
         goldGrad.addColorStop(0.28, "#eab308");
         goldGrad.addColorStop(0.55, "#ca8a04");
         goldGrad.addColorStop(0.82, "#fde047");
         goldGrad.addColorStop(1, "#854d0e");
 
-        const darkGoldGrad = cCtx.createLinearGradient(cx - 70, 80, cx + 70, 165);
+        const darkGoldGrad = cCtx.createLinearGradient(cx - 56, 64, cx + 56, 135);
         darkGoldGrad.addColorStop(0, "#a16207");
         darkGoldGrad.addColorStop(0.5, "#713f12");
         darkGoldGrad.addColorStop(1, "#422006");
 
-        // Back inner shadow peaks for depth
         cCtx.fillStyle = darkGoldGrad;
         cCtx.beginPath();
-        cCtx.moveTo(cx - 46, 134);
-        cCtx.lineTo(cx - 32, 76);
-        cCtx.lineTo(cx - 14, 118);
-        cCtx.lineTo(cx + 14, 118);
-        cCtx.lineTo(cx + 32, 76);
-        cCtx.lineTo(cx + 46, 134);
+        cCtx.moveTo(cx - 38, 110);
+        cCtx.lineTo(cx - 26, 62);
+        cCtx.lineTo(cx - 12, 96);
+        cCtx.lineTo(cx + 12, 96);
+        cCtx.lineTo(cx + 26, 62);
+        cCtx.lineTo(cx + 38, 110);
         cCtx.closePath();
         cCtx.fill();
 
-        // Main 5-Point Sovereign King's Crown Silhouette
         cCtx.fillStyle = goldGrad;
         cCtx.strokeStyle = "#fef9c3";
-        cCtx.lineWidth = 1.6;
+        cCtx.lineWidth = 1.4;
         cCtx.lineJoin = "round";
 
         cCtx.beginPath();
-        cCtx.moveTo(cx - 58, 142); // Bottom-left above band
-        cCtx.lineTo(cx - 72, 82);  // Far-left spire tip
-        cCtx.lineTo(cx - 40, 112); // Left inner valley
-        cCtx.lineTo(cx - 24, 68);  // Mid-left peak
-        cCtx.lineTo(cx - 10, 106); // Center-left valley
-        cCtx.lineTo(cx, 52);       // Center tall royal spire
-        cCtx.lineTo(cx + 10, 106); // Center-right valley
-        cCtx.lineTo(cx + 24, 68);  // Mid-right peak
-        cCtx.lineTo(cx + 40, 112); // Right inner valley
-        cCtx.lineTo(cx + 72, 82);  // Far-right spire tip
-        cCtx.lineTo(cx + 58, 142); // Bottom-right above band
+        cCtx.moveTo(cx - 48, 116);
+        cCtx.lineTo(cx - 59, 67);
+        cCtx.lineTo(cx - 33, 92);
+        cCtx.lineTo(cx - 20, 56);
+        cCtx.lineTo(cx - 8, 87);
+        cCtx.lineTo(cx, 42);
+        cCtx.lineTo(cx + 8, 87);
+        cCtx.lineTo(cx + 20, 56);
+        cCtx.lineTo(cx + 33, 92);
+        cCtx.lineTo(cx + 59, 67);
+        cCtx.lineTo(cx + 48, 116);
         cCtx.closePath();
         cCtx.fill();
         cCtx.stroke();
 
-        // Royal Cross / Finial on Center Spire
         cCtx.fillStyle = "#fef08a";
-        cCtx.fillRect(cx - 2, 36, 4, 15);
-        cCtx.fillRect(cx - 6.5, 41, 13, 3.5);
+        cCtx.fillRect(cx - 1.6, 29, 3.2, 12);
+        cCtx.fillRect(cx - 5.5, 33, 11, 3);
 
-        // Tip Pearls / Gold Orbs on Spires
         const tips = [
-          [cx - 72, 80, 4.2],
-          [cx - 24, 66, 4.2],
-          [cx + 24, 66, 4.2],
-          [cx + 72, 80, 4.2]
+          [cx - 59, 65, 3.4],
+          [cx - 20, 54, 3.4],
+          [cx + 20, 54, 3.4],
+          [cx + 59, 65, 3.4]
         ];
         for (const [tx, ty, tr] of tips) {
           cCtx.beginPath();
           cCtx.arc(tx, ty, tr, 0, Math.PI * 2);
           cCtx.fillStyle = "#fef08a";
           cCtx.fill();
-          cCtx.strokeStyle = "#ca8a04";
-          cCtx.lineWidth = 1;
-          cCtx.stroke();
         }
 
-        // Base Diadem Band (Curved Royal Rim)
         cCtx.fillStyle = goldGrad;
         cCtx.beginPath();
-        cCtx.roundRect(cx - 60, 144, 120, 18, 6);
+        cCtx.roundRect(cx - 49, 118, 98, 15, 5);
         cCtx.fill();
-        cCtx.strokeStyle = "#fef9c3";
-        cCtx.lineWidth = 1.4;
         cCtx.stroke();
 
-        // Inner recessed dark velvet groove on band
         cCtx.fillStyle = "rgba(24, 12, 8, 0.65)";
         cCtx.beginPath();
-        cCtx.roundRect(cx - 53, 149, 106, 8, 3);
+        cCtx.roundRect(cx - 43, 122, 86, 7, 2.5);
         cCtx.fill();
 
-        // Cut Ruby & Gold Jewels along the Crown Band & Center
-        function drawDiamondJewel(jx, jy, rx, ry, isRuby) {
-          const jGrad = cCtx.createLinearGradient(jx - rx, jy - ry, jx + rx, jy + ry);
-          if (isRuby) {
-            jGrad.addColorStop(0, "#fca5a5");
-            jGrad.addColorStop(0.45, "#dc2626");
-            jGrad.addColorStop(1, "#7f1d1d");
-          } else {
-            jGrad.addColorStop(0, "#ffffff");
-            jGrad.addColorStop(0.5, "#fde047");
-            jGrad.addColorStop(1, "#a16207");
-          }
-          cCtx.fillStyle = jGrad;
+        function drawJewel(jx, jy, rx, ry, isRuby) {
+          cCtx.fillStyle = isRuby ? "#dc2626" : "#fde047";
           cCtx.beginPath();
           cCtx.moveTo(jx, jy - ry);
           cCtx.lineTo(jx + rx, jy);
@@ -1050,31 +1026,71 @@
           cCtx.lineTo(jx - rx, jy);
           cCtx.closePath();
           cCtx.fill();
-          cCtx.strokeStyle = "#fef08a";
-          cCtx.lineWidth = 0.9;
-          cCtx.stroke();
         }
 
-        // Center Crown Ruby + Band Jewels
-        drawDiamondJewel(cx, 122, 6.5, 9, true);
-        drawDiamondJewel(cx, 153, 5.5, 5.5, true);
-        drawDiamondJewel(cx - 26, 153, 4, 4, false);
-        drawDiamondJewel(cx + 26, 153, 4, 4, false);
-        drawDiamondJewel(cx - 46, 153, 3.2, 3.2, true);
-        drawDiamondJewel(cx + 46, 153, 3.2, 3.2, true);
-
+        drawJewel(cx, 100, 5.2, 7.2, true);
+        drawJewel(cx, 125.5, 4.5, 4.5, true);
+        drawJewel(cx - 21, 125.5, 3.2, 3.2, false);
+        drawJewel(cx + 21, 125.5, 3.2, 3.2, false);
+        drawJewel(cx - 38, 125.5, 2.6, 2.6, true);
+        drawJewel(cx + 38, 125.5, 2.6, 2.6, true);
         cCtx.restore();
+
+        // Bake blurred version once so materialization never calls ctx.filter during animation
+        const bCtx = crownBlurred.getContext("2d");
+        bCtx.clearRect(0, 0, s, s);
+        if ("filter" in bCtx) {
+          bCtx.filter = "blur(10px)";
+          bCtx.drawImage(crownSharp, 0, 0);
+          bCtx.filter = "none";
+        } else {
+          bCtx.globalAlpha = 0.55;
+          bCtx.drawImage(crownSharp, -4, -4, s + 8, s + 8);
+        }
       }
-      buildKingCrownSprite();
+
+      // 2. Pre-baked smoldering fire letter sprites (eliminates per-frame shadowBlur & gradients)
+      const letterSprites = {};
+      function buildLetterSprites() {
+        const size = 64;
+        for (const ch of LETTERS) {
+          const lc = document.createElement("canvas");
+          lc.width = size;
+          lc.height = size;
+          const lCtx = lc.getContext("2d");
+
+          lCtx.save();
+          lCtx.translate(size * 0.5, size * 0.5);
+          lCtx.font = '800 38px Georgia, "Times New Roman", serif';
+          lCtx.textAlign = "center";
+          lCtx.textBaseline = "middle";
+          lCtx.shadowColor = "rgba(220, 38, 38, 0.92)";
+          lCtx.shadowBlur = 11;
+
+          const grad = lCtx.createLinearGradient(0, -18, 0, 18);
+          grad.addColorStop(0, "#fef9c3");
+          grad.addColorStop(0.45, "#facc15");
+          grad.addColorStop(0.82, "#ea580c");
+          grad.addColorStop(1, "#b91c1c");
+
+          lCtx.fillStyle = grad;
+          lCtx.fillText(ch, 0, 0);
+          lCtx.restore();
+
+          letterSprites[ch] = lc;
+        }
+      }
+
+      buildKingCrownSprites();
+      buildLetterSprites();
 
       let w = 0, h = 0;
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        // Keep background canvas at 1x CSS pixels for maximum 90Hz/120Hz throughput
         w = window.innerWidth;
         h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.width = w;
+        canvas.height = h;
       }
       window.addEventListener("resize", resize);
       resize();
@@ -1088,23 +1104,21 @@
       }
 
       function createCrown() {
-        const r = (w < 640 ? 22 : 28) + Math.random() * 10;
+        const r = (w < 640 ? 22 : 27) + Math.random() * 9;
         const x = r * 1.4 + Math.random() * Math.max(10, w - r * 2.8);
         const y = r + Math.random() * Math.max(10, h - r * 2);
-        // Calm, dignified drift speed for 25–40 VIP tone
         const speed = 24 + Math.random() * 24;
         const angle = Math.random() * Math.PI * 2;
         return {
           x, y, r,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          // Gentle royal sway instead of cartoonish full-circle spinning
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.7 + Math.random() * 0.5,
-          alpha: 0.42 + Math.random() * 0.22,
-          phase: "idle", // "idle" | "reforming"
+          alpha: 0.44 + Math.random() * 0.22,
+          phase: "idle",
           reformElapsed: 0,
-          reformDuration: 2.1,
+          reformDuration: 2.0,
           cooldown: 0
         };
       }
@@ -1114,45 +1128,42 @@
 
         item.phase = "reforming";
         item.reformElapsed = 0;
-        item.cooldown = 2.8;
+        item.cooldown = 3.2; // prevents chain-reaction stutter when 40+ crowns are active
 
         const spread = item.r * 0.44;
         const baseAngle = Math.atan2(impactNy, impactNx);
 
-        // Spawn smoldering DMPLAY letters with subtle fire glow (restrained, sleek drift)
         for (let idx = 0; idx < LETTERS.length; idx++) {
-          if (shards.length >= 140) break;
+          if (shards.length >= 96) break;
           const slotOffset = (idx - 2.5) * spread;
           const driftAngle = baseAngle + (idx - 2.5) * 0.42 + (Math.random() - 0.5) * 0.25;
-          const driftSpeed = 48 + Math.random() * 52;
+          const driftSpeed = 46 + Math.random() * 48;
           shards.push({
-            char: LETTERS[idx],
+            sprite: letterSprites[LETTERS[idx]],
             x: item.x + slotOffset,
             y: item.y,
             vx: item.vx * 0.3 + Math.cos(driftAngle) * driftSpeed,
-            vy: item.vy * 0.3 + Math.sin(driftAngle) * driftSpeed - 14, // subtle upward heat rise
+            vy: item.vy * 0.3 + Math.sin(driftAngle) * driftSpeed - 14,
             rot: (Math.random() - 0.5) * 0.16,
             vrot: (Math.random() - 0.5) * 0.55,
-            size: Math.max(14, Math.round(item.r * 0.68)),
-            life: 1.55 + Math.random() * 0.25,
-            maxLife: 1.8,
-            flickerSeed: Math.random() * 10
+            drawSize: Math.max(24, Math.round(item.r * 1.15)),
+            life: 1.45 + Math.random() * 0.2,
+            maxLife: 1.65
           });
         }
 
-        // Warm rising fire embers (no childish confetti)
-        for (let s = 0; s < 14; s++) {
-          if (embers.length >= 160) break;
+        for (let s = 0; s < 8; s++) {
+          if (embers.length >= 110) break;
           const a = Math.random() * Math.PI * 2;
-          const sp = 22 + Math.random() * 55;
+          const sp = 22 + Math.random() * 50;
           embers.push({
             x: item.x + (Math.random() - 0.5) * item.r,
             y: item.y + (Math.random() - 0.5) * item.r * 0.6,
             vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - (26 + Math.random() * 34), // rises like real embers
-            radius: 1.1 + Math.random() * 1.6,
-            life: 0.85 + Math.random() * 0.65,
-            maxLife: 1.5,
+            vy: Math.sin(a) * sp - (26 + Math.random() * 32),
+            radius: 1.2 + Math.random() * 1.4,
+            life: 0.8 + Math.random() * 0.55,
+            maxLife: 1.35,
             hot: s % 3 === 0
           });
         }
@@ -1167,6 +1178,7 @@
 
       function drawCrown(a, nowSec) {
         const drawSize = a.r * 2.35;
+        const half = drawSize * 0.5;
         const tilt = Math.sin(nowSec * a.swaySpeed + a.swayPhase) * 0.14;
 
         ctx.save();
@@ -1176,21 +1188,19 @@
         if (a.phase === "reforming") {
           const t = Math.min(1, a.reformElapsed / a.reformDuration);
           const eased = easeOutCubic(t);
-
-          // Slowly materialize from soft blur (14px -> 0px) into crisp 24k gold
-          const blurPx = (1 - eased) * 14;
           const scale = 0.84 + eased * 0.16;
-
-          ctx.globalAlpha = a.alpha * eased;
           ctx.scale(scale, scale);
-          if ("filter" in ctx && blurPx > 0.25) {
-            ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+
+          // Ultra-fast crossfade from pre-blurred sprite to crisp sprite (zero ctx.filter lag)
+          if (eased < 0.85) {
+            ctx.globalAlpha = a.alpha * (1 - eased * 0.7) * Math.min(1, eased * 2.2);
+            ctx.drawImage(crownBlurred, -half, -half, drawSize, drawSize);
           }
-          ctx.drawImage(crownSprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-          if ("filter" in ctx) ctx.filter = "none";
+          ctx.globalAlpha = a.alpha * (eased * eased);
+          ctx.drawImage(crownSharp, -half, -half, drawSize, drawSize);
         } else {
           ctx.globalAlpha = a.alpha;
-          ctx.drawImage(crownSprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+          ctx.drawImage(crownSharp, -half, -half, drawSize, drawSize);
         }
 
         ctx.restore();
@@ -1217,7 +1227,8 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        for (let i = 0; i < items.length; i++) {
+        const len = items.length;
+        for (let i = 0; i < len; i++) {
           const a = items[i];
           if (a.cooldown > 0) a.cooldown = Math.max(0, a.cooldown - dt);
 
@@ -1234,21 +1245,24 @@
 
           const pad = a.r * 1.15;
           if (a.x - pad < 0) { a.x = pad; a.vx = Math.abs(a.vx); }
-          if (a.x + pad > w) { a.x = w - pad; a.vx = -Math.abs(a.vx); }
+          else if (a.x + pad > w) { a.x = w - pad; a.vx = -Math.abs(a.vx); }
           if (a.y - pad < 0) { a.y = pad; a.vy = Math.abs(a.vy); }
-          if (a.y + pad > h) { a.y = h - pad; a.vy = -Math.abs(a.vy); }
+          else if (a.y + pad > h) { a.y = h - pad; a.vy = -Math.abs(a.vy); }
 
-          for (let j = i + 1; j < items.length; j++) {
+          for (let j = i + 1; j < len; j++) {
             const b = items[j];
             const dx = b.x - a.x;
+            const maxR = (a.r + b.r) * 1.05;
+            if (Math.abs(dx) > maxR) continue;
             const dy = b.y - a.y;
-            const dist = Math.hypot(dx, dy);
-            const minDist = (a.r + b.r) * 1.05;
+            if (Math.abs(dy) > maxR) continue;
 
-            if (dist > 0 && dist < minDist) {
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 0 && distSq < maxR * maxR) {
+              const dist = Math.sqrt(distSq);
               const nx = dx / dist;
               const ny = dy / dist;
-              const overlap = (minDist - dist) * 0.5;
+              const overlap = (maxR - dist) * 0.5;
               a.x -= nx * overlap;
               a.y -= ny * overlap;
               b.x += nx * overlap;
@@ -1272,7 +1286,6 @@
           drawCrown(a, nowSec);
         }
 
-        // Render smoldering DMPLAY letters with subtle fire flicker & ember trail
         const drag = Math.pow(0.45, dt);
         for (let k = shards.length - 1; k >= 0; k--) {
           const sh = shards[k];
@@ -1284,52 +1297,20 @@
 
           sh.x += sh.vx * dt;
           sh.y += sh.vy * dt;
-          sh.vy -= 8 * dt; // subtle thermal lift as letters burn out
+          sh.vy -= 8 * dt;
           sh.vx *= drag;
           sh.vy *= drag;
           sh.rot += sh.vrot * dt;
 
-          // Spawn occasional micro-ember off burning letters
-          if (embers.length < 160 && Math.random() < dt * 5.5) {
-            embers.push({
-              x: sh.x + (Math.random() - 0.5) * 8,
-              y: sh.y - 4,
-              vx: (Math.random() - 0.5) * 14,
-              vy: -(22 + Math.random() * 28),
-              radius: 0.9 + Math.random() * 1.1,
-              life: 0.55 + Math.random() * 0.35,
-              maxLife: 0.9,
-              hot: true
-            });
-          }
-
-          const lifeRatio = sh.life / sh.maxLife;
-          const flicker = 0.85 + 0.15 * Math.sin(nowSec * 18 + sh.flickerSeed);
-
+          const half = sh.drawSize * 0.5;
           ctx.save();
-          ctx.globalAlpha = Math.min(1, lifeRatio * 1.35) * flicker;
+          ctx.globalAlpha = Math.min(1, (sh.life / sh.maxLife) * 1.3);
           ctx.translate(sh.x, sh.y);
           ctx.rotate(sh.rot);
-          ctx.font = `800 ${sh.size}px Georgia, "Times New Roman", serif`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-
-          // Layered fire aura (crimson outer flame + warm amber core)
-          ctx.shadowColor = "rgba(220, 38, 38, 0.92)";
-          ctx.shadowBlur = 14;
-
-          const fireGrad = ctx.createLinearGradient(0, -sh.size * 0.55, 0, sh.size * 0.55);
-          fireGrad.addColorStop(0, "#fef9c3");   // white-gold flame tip
-          fireGrad.addColorStop(0.45, "#facc15"); // molten gold body
-          fireGrad.addColorStop(0.82, "#ea580c"); // deep ember orange
-          fireGrad.addColorStop(1, "#b91c1c");    // crimson base
-
-          ctx.fillStyle = fireGrad;
-          ctx.fillText(sh.char, 0, 0);
+          ctx.drawImage(sh.sprite, -half, -half, sh.drawSize, sh.drawSize);
           ctx.restore();
         }
 
-        // Update & render rising heat embers
         for (let s = embers.length - 1; s >= 0; s--) {
           const em = embers[s];
           em.life -= dt;
@@ -1337,20 +1318,16 @@
             embers.splice(s, 1);
             continue;
           }
-          em.x += em.vx * dt + Math.sin(nowSec * 6 + s) * 6 * dt;
+          em.x += em.vx * dt;
           em.y += em.vy * dt;
 
-          const alpha = (em.life / em.maxLife) * 0.85;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.shadowColor = em.hot ? "rgba(251, 191, 36, 0.9)" : "rgba(220, 38, 38, 0.8)";
-          ctx.shadowBlur = 6;
+          ctx.globalAlpha = (em.life / em.maxLife) * 0.85;
           ctx.fillStyle = em.hot ? "#fde047" : "#f97316";
           ctx.beginPath();
           ctx.arc(em.x, em.y, em.radius, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
+        ctx.globalAlpha = 1;
 
         rafId = requestAnimationFrame(step);
       }

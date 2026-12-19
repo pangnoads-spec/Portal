@@ -1,110 +1,942 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><title>DMPlay Official</title>
-<style>
-:root{--bg:#090909;--panel:#151515;--text:#fff;--muted:#b9b2a4;--gold:#d6ad50;--red:#b20b12;--line:#40372a;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4a080b 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,Arial,sans-serif;min-height:100vh}
-.wrap{width:min(1080px,calc(100% - 28px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
-.brand{display:flex;align-items:center;gap:13px;font-weight:900;letter-spacing:.12em}.logo{width:54px;height:54px;border-radius:14px;background:#1b1b1b;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:22px;overflow:hidden}.logo img{display:block;width:100%;height:100%;object-fit:contain;padding:5px}.logo{flex:0 0 54px}.tag{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}
-.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--gold);font-size:12px}
-.hero{text-align:center;padding:clamp(35px,7vw,76px) 20px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#1a1714ed,#101010f2);box-shadow:0 22px 70px #0009;position:relative;overflow:hidden}
-.kicker{color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.25em;text-transform:uppercase}h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:15px 0;letter-spacing:-.04em}.gold{color:var(--gold)}.desc{max-width:690px;margin:0 auto 25px;color:var(--muted);line-height:1.8}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:1px solid #f0cc73;color:#120e06;background:linear-gradient(110deg,#a97820,#f4d77c,#b98a32);font-weight:900;padding:14px 25px;border-radius:12px;box-shadow:0 8px 25px #b8873038;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.note{color:var(--muted);font-size:11px;margin-top:13px}
-.section{margin:34px 0 15px;text-align:center;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
-.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.custom-btn{display:flex;align-items:center;gap:13px;min-height:76px;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1a1a1a,#101010);color:white;text-decoration:none;transition:.2s}.custom-btn:hover{border-color:var(--gold);transform:translateY(-2px)}.ico{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#342713;color:var(--gold);font-size:19px;flex-shrink:0}.btn-title{font-weight:800}.btn-sub{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-footer{text-align:center;color:#81796c;font-size:11px;padding:30px 0}.admin-shortcut{color:#81796c;margin-left:8px;text-decoration:none}
-#admin{display:none;padding:25px 0 50px}.adminbox{background:#141414;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}.adminbox h2,.adminbox h3{margin:0 0 12px;color:var(--gold)}.hint{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:10px 0}.field label{display:block;color:#d7c9a8;font-size:12px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #4b402d;color:#fff;border-radius:9px;padding:11px;font:inherit;font-size:13px}.field textarea{min-height:75px}.actions{display:flex;flex-wrap:wrap;gap:9px}.action{border:0;border-radius:9px;padding:11px 16px;background:var(--gold);color:#140f05;font-weight:900;cursor:pointer}.action.dark{background:#333;color:white}.action.red{background:#8d1117;color:white}.button-edit{padding:14px;border:1px solid #51452f;border-radius:12px;margin:12px 0;background:#0d0d0d}.button-edit-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:800}.status{font-size:12px;color:#bde9c4;min-height:20px}.warn{border:1px solid #a77b2e;padding:12px;border-radius:10px;color:#e8ce91;font-size:12px}
-@media(max-width:680px){.buttons{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:10px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo" id="logo"><span>DM</span></div><div><span id="brand">DMPLAY</span><small class="tag" id="tagline">OFFICIAL PORTAL</small></div></div><div class="pill" id="topLabel">✦ OFFICIAL LINKS</div></header>
-<main id="public">
-<section class="hero"><div class="kicker" id="kicker">WELCOME TO DMPLAY</div><h1 id="headline">PLAY YOUR WAY.<br><span class="gold">STAY CONNECTED.</span></h1><p class="desc" id="description">Register using our official invitation link and explore our community links below.</p><a class="btn" id="register" href="https://www.dmplay20.com/#/register?invitationCode=78466101175" target="_blank" rel="noopener noreferrer"><span id="registerText">REGISTER NOW</span> ↗</a><div class="note" id="note">Use the official invitation link to get started.</div></section>
-<div class="section" id="buttonsHeading">OFFICIAL LINKS &amp; COMMUNITY</div><section class="buttons" id="buttons"></section></main>
-<main id="admin">
-<div class="adminbox"><h2>DMPlay Admin Dashboard</h2><p class="hint">Changes publish to the live website when you click Publish. Log in with the admin password configured in Cloudflare.</p><div class="warn">Security: never share your admin password. Only trusted people should have access.</div></div>
-<div class="adminbox"><h3>Brand &amp; content</h3><div class="grid">
-<div class="field"><label>Brand name</label><input id="fBrand"></div><div class="field"><label>Tagline</label><input id="fTagline"></div>
-<div class="field"><label>Top-right label</label><input id="fTopLabel"></div><div class="field"><label>Small hero heading</label><input id="fKicker"></div>
-<div class="field"><label>Main headline (use | for line break)</label><input id="fHeadline"></div><div class="field"><label>Register button text</label><input id="fRegisterText"></div></div>
-<div class="field"><label>Description</label><textarea id="fDescription"></textarea></div>
-<div class="grid"><div class="field"><label>Registration URL</label><input id="fRegisterUrl"></div><div class="field"><label>Small note under button</label><input id="fNote"></div><div class="field"><label>Buttons section heading</label><input id="fButtonsHeading"></div></div>
-<h3>DMPlay logo</h3><div class="field"><label>Upload logo image (PNG, JPG, SVG or WebP; max 2 MB)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div><p class="hint">The logo is stored in Cloudflare R2. Uploading a new logo replaces the previous one.</p>
-</div>
-<div class="adminbox"><h3>Custom buttons manager</h3><p class="hint">Add as many buttons as you need. Set exactly where each button sends visitors.</p><div id="buttonEditors"></div><div class="actions"><button class="action dark" id="addButton" type="button">＋ Add button</button></div></div>
-<div class="adminbox"><h3>Change admin password</h3><p class="hint">Choose a new password. Your current session will remain active; use the new password next time you log in.</p><div class="grid"><div class="field"><label>Current password</label><input id="currentPassword" type="password" autocomplete="current-password"></div><div class="field"><label>New password (minimum 8 characters)</label><input id="newPassword" type="password" autocomplete="new-password"></div></div><div class="actions"><button class="action" id="changePassword" type="button">Update admin password</button></div><p class="status" id="passwordStatus" aria-live="polite"></p></div>
- <div class="adminbox"><h3>Colors &amp; appearance</h3><div class="grid">
-<div class="field"><label>Background</label><input id="fBg" type="color"></div><div class="field"><label>Card background</label><input id="fPanel" type="color"></div>
-<div class="field"><label>Main text</label><input id="fText" type="color"></div><div class="field"><label>Secondary text</label><input id="fMuted" type="color"></div>
-<div class="field"><label>Gold</label><input id="fGold" type="color"></div><div class="field"><label>Red</label><input id="fRed" type="color"></div></div>
-<div class="field"><label>Custom CSS (advanced)</label><textarea id="fCss" placeholder=".hero { border-width: 2px; }"></textarea></div>
-<div class="actions"><button class="action" id="publish" type="button">Publish changes</button><button class="action dark" id="preview" type="button">Preview changes</button><button class="action red" id="logout" type="button">Log out</button></div><p class="status" id="status" aria-live="polite"></p></div>
-</main>
-<footer id="footer">© DMPlay · Official Portal <a class="admin-shortcut" href="?admin=1">Admin</a></footer></div>
-<script>
-const DEFAULT={
- brand:"DMPLAY",tagline:"OFFICIAL PORTAL",topLabel:"✦ OFFICIAL LINKS",kicker:"WELCOME TO DMPLAY",
- headline:"PLAY YOUR WAY.|STAY CONNECTED.",description:"Register using our official invitation link and explore our community links below.",
- registerText:"REGISTER NOW",registerUrl:"https://www.dmplay20.com/#/register?invitationCode=78466101175",
- note:"Use the official invitation link to get started.",buttonsHeading:"OFFICIAL LINKS & COMMUNITY",
- buttons:[{icon:"✦",title:"Telegram Discussion",description:"DMPLAY community and announcements",url:"https://t.me/DMPLAYDiscussion"}],
- colors:{bg:"#090909",panel:"#151515",text:"#ffffff",muted:"#b9b2a4",gold:"#d6ad50",red:"#b20b12"},css:"",logoUrl:""
-};
-let cfg=structuredClone(DEFAULT),isAdmin=false;
-const $=id=>document.getElementById(id);
-function safeUrl(v){try{let u=new URL(v);return ["https:","http:"].includes(u.protocol)?v:""}catch{return ""}}
-function render(){
- $("brand").textContent=cfg.brand;$("tagline").textContent=cfg.tagline;$("topLabel").textContent=cfg.topLabel;
- $("kicker").textContent=cfg.kicker;$("description").textContent=cfg.description;$("registerText").textContent=cfg.registerText;
- $("register").href=safeUrl(cfg.registerUrl)||"#";$("note").textContent=cfg.note;$("buttonsHeading").textContent=cfg.buttonsHeading;
- const h=$("headline");h.replaceChildren();cfg.headline.split("|").forEach((t,i)=>{if(i)h.append(document.createElement("br"));let s=document.createElement("span");s.textContent=t;if(i===cfg.headline.split("|").length-1)s.className="gold";h.append(s)});
- const logo=$("logo");logo.replaceChildren();if(cfg.logoUrl){let im=document.createElement("img");im.src=cfg.logoUrl;im.alt="DMPlay logo";logo.append(im)}else logo.textContent="DM";
- const host=$("buttons");host.replaceChildren();(cfg.buttons||[]).filter(b=>safeUrl(b.url)).forEach(b=>{let a=document.createElement("a");a.className="custom-btn";a.href=safeUrl(b.url);a.target="_blank";a.rel="noopener noreferrer";let i=document.createElement("span");i.className="ico";i.textContent=b.icon||"↗";let d=document.createElement("span");d.innerHTML="";let strong=document.createElement("span");strong.className="btn-title";strong.textContent=b.title||"Open link";let small=document.createElement("span");small.className="btn-sub";small.textContent=b.description||"";d.append(strong,small);a.append(i,d);host.append(a)});
- const root=document.documentElement.style;Object.entries(cfg.colors).forEach(([k,v])=>root.setProperty("--"+({bg:"bg",panel:"panel",text:"text",muted:"muted",gold:"gold",red:"red"}[k]),v));
- document.body.style.background=`radial-gradient(ellipse at 50% -15%, ${cfg.colors.red}55 0, transparent 48%),${cfg.colors.bg}`;
- let style=$("customStyle");if(!style){style=document.createElement("style");style.id="customStyle";document.head.append(style)}style.textContent=cfg.css||"";
-}
-function setStatus(t){$("status").textContent=t}
-async function api(path,opts={}){let r=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})},credentials:"same-origin"});let data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||"Request failed");return data}
-function fillAdmin(){
- const map={fBrand:"brand",fTagline:"tagline",fTopLabel:"topLabel",fKicker:"kicker",fHeadline:"headline",fRegisterText:"registerText",fDescription:"description",fRegisterUrl:"registerUrl",fNote:"note",fButtonsHeading:"buttonsHeading",fCss:"css"};
- Object.entries(map).forEach(([id,k])=>$(id).value=cfg[k]||"");
- [["fBg","bg"],["fPanel","panel"],["fText","text"],["fMuted","muted"],["fGold","gold"],["fRed","red"]].forEach(([id,k])=>$(id).value=cfg.colors[k]);
- renderButtonEditors();
-}
-function renderButtonEditors(){
- let host=$("buttonEditors");host.replaceChildren();
- cfg.buttons.forEach((b,i)=>{let box=document.createElement("div");box.className="button-edit";
- let head=document.createElement("div");head.className="button-edit-head";let title=document.createElement("span");title.textContent="Button "+(i+1);
- let del=document.createElement("button");del.className="action red";del.type="button";del.textContent="Remove";del.onclick=()=>{cfg.buttons.splice(i,1);renderButtonEditors()};head.append(title,del);box.append(head);
- [["icon","Icon / emoji"],["title","Button title"],["description","Short description"],["url","Destination URL"]].forEach(([k,label])=>{let f=document.createElement("div");f.className="field";let l=document.createElement("label");l.textContent=label;let inp=document.createElement("input");inp.value=b[k]||"";inp.type=k==="url"?"url":"text";inp.oninput=()=>b[k]=inp.value;f.append(l,inp);box.append(f)});host.append(box)});
-}
-function collect(){
- const map={fBrand:"brand",fTagline:"tagline",fTopLabel:"topLabel",fKicker:"kicker",fHeadline:"headline",fRegisterText:"registerText",fDescription:"description",fRegisterUrl:"registerUrl",fNote:"note",fButtonsHeading:"buttonsHeading",fCss:"css"};
- Object.entries(map).forEach(([id,k])=>cfg[k]=$(id).value);
- [["fBg","bg"],["fPanel","panel"],["fText","text"],["fMuted","muted"],["fGold","gold"],["fRed","red"]].forEach(([id,k])=>cfg.colors[k]=$(id).value);
-}
-async function boot(){
- render();
- if(new URLSearchParams(location.search).get("admin")!=="1"){
-  try{const data=await api("config");cfg={...DEFAULT,...data.config,colors:{...DEFAULT.colors,...(data.config?.colors||{})},buttons:Array.isArray(data.config?.buttons)?data.config.buttons:DEFAULT.buttons};render();}
-  catch(e){console.warn("Could not load published DMPLAY settings; showing defaults.",e)}
-  return;
- }
- $("public").style.display="none";$("admin").style.display="block";$("footer").style.display="none";
- try{
-   let session=await api("session");
-   if(!session.authenticated){let password=prompt("Enter DMPlay admin password");if(password===null){location.href="/";return}await api("login",{method:"POST",body:JSON.stringify({password})})}
-   let data=await api("config");cfg={...DEFAULT,...data.config,colors:{...DEFAULT.colors,...(data.config?.colors||{})},buttons:data.config?.buttons||DEFAULT.buttons};fillAdmin();render();
- }catch(e){alert("Admin login/load failed: "+e.message);location.href="/"}
-}
-$("addButton").onclick=()=>{cfg.buttons.push({icon:"✦",title:"New button",description:"",url:"https://"});renderButtonEditors()};
-$("preview").onclick=()=>{collect();render();setStatus("Preview updated. Click Publish changes to save it live.")};
-$("publish").onclick=async()=>{try{collect();if(!safeUrl(cfg.registerUrl))throw Error("Enter a valid registration URL.");for(let b of cfg.buttons){if(b.url&&!safeUrl(b.url))throw Error("Each button URL must start with http:// or https://.")}await api("config",{method:"PUT",body:JSON.stringify({config:cfg})});render();setStatus("Published! Your live website has been updated.");}catch(e){setStatus("Publish failed: "+e.message)}};
-$("changePassword").onclick=async()=>{const current=$("currentPassword").value;const next=$("newPassword").value;$("passwordStatus").textContent="";try{if(!current||!next)throw Error("Enter your current and new passwords.");if(next.length<8)throw Error("New password must be at least 8 characters.");await api("password",{method:"POST",body:JSON.stringify({currentPassword:current,newPassword:next})});$("currentPassword").value="";$("newPassword").value="";$("passwordStatus").textContent="Admin password updated successfully."}catch(e){$("passwordStatus").textContent="Password update failed: "+e.message}};
-$("logout").onclick=async()=>{try{await api("logout",{method:"POST",body:"{}"})}finally{location.href="/"}};
-$("logoFile").onchange=async e=>{let file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){setStatus("Logo must be 2 MB or smaller.");return}try{let fd=new FormData();fd.append("file",file);let r=await fetch("/api/logo",{method:"POST",body:fd,credentials:"same-origin"});let d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");cfg.logoUrl=d.url;render();setStatus("Logo uploaded. Click Publish changes to save the logo live.");}catch(err){setStatus("Logo upload failed: "+err.message)}};
-boot();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMPlay Official Portal</title>
+  <style id="base-styles">
+    :root {
+      --bg: #070709;
+      --card-bg: rgba(16, 16, 20, 0.82);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --gold: #eab308;
+      --red: #dc2626;
+      --border: rgba(234, 179, 8, 0.22);
+      --bg-logo: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.12), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #dmplay-logo-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: lighten;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(234, 179, 8, 0.25));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .top-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(234, 179, 8, 0.08);
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-headline {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 30%, #e5e5e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 540px;
+      margin: 0 auto 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--red), #991b1b);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 12px;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(220, 38, 38, 0.55);
+    }
+
+    .hero-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Links Section */
+    .links-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .section-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-btn:hover {
+      border-color: var(--gold);
+      background: rgba(234, 179, 8, 0.07);
+      transform: translateY(-1px);
+    }
+
+    .link-btn-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .link-btn-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .link-arrow {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Admin Panel */
+    .admin-wrap {
+      margin-top: 28px;
+      background: rgba(12, 12, 15, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .admin-wrap.hidden, .hidden {
+      display: none !important;
+    }
+
+    .admin-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .admin-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .security-note {
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-group {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+
+    .admin-group h3 {
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-admin {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #09090b;
+    }
+
+    .btn-dark {
+      background: #27272a;
+      color: #fff;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .custom-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .custom-btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #86efac;
+    }
+
+    .status-msg.error {
+      color: #fca5a5;
+    }
+  </style>
+  <style id="custom-user-css"></style>
+</head>
+<body>
+  <canvas id="dmplay-logo-bg" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo-box" id="brandLogoBox">DM</div>
+        <div>
+          <div class="brand-title" id="viewBrandName">DMPLAY</div>
+          <div class="brand-tagline" id="viewTagline">OFFICIAL PORTAL</div>
+        </div>
+      </div>
+      <div class="top-pill" id="viewTopLabel">✦ OFFICIAL LINKS</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-eyebrow" id="viewSmallHeading">WELCOME TO DMPLAY</div>
+        <h1 class="hero-headline" id="viewHeadline">PLAY YOUR WAY.<br>STAY CONNECTED.</h1>
+        <p class="hero-desc" id="viewDescription">Register using our official invitation link and explore our community links below.</p>
+        <a class="btn-primary" id="viewRegisterBtn" href="https://dmplay20.com" target="_blank" rel="noopener noreferrer">
+          REGISTER NOW ↗
+        </a>
+        <div class="hero-note" id="viewButtonNote">Use the official invitation link to get started.</div>
+      </section>
+
+      <section class="links-card">
+        <div class="section-heading" id="viewLinksHeading">OFFICIAL LINKS &amp; COMMUNITY</div>
+        <div class="links-grid" id="viewLinksGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="footerBrand">DMPlay</span> · Official Portal</footer>
+
+    <!-- Admin Login Box -->
+    <section class="admin-wrap hidden" id="adminLoginBox">
+      <h2 class="admin-title">DMPlay Admin Login</h2>
+      <p class="admin-sub">Log in with the admin password configured in Cloudflare.</p>
+      <div class="field">
+        <label for="loginPassword">Admin password</label>
+        <input type="password" id="loginPassword" placeholder="Enter admin password" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-admin btn-gold" id="loginSubmitBtn" type="button">Log in</button>
+      </div>
+      <div class="status-msg" id="loginStatus"></div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-wrap hidden" id="adminDashboard">
+      <h2 class="admin-title">DMPlay Admin Dashboard</h2>
+      <p class="admin-sub">Changes publish to the live website when you click Publish.</p>
+      <div class="security-note">Security: never share your admin password. Only trusted people should have access.</div>
+
+      <div class="admin-group">
+        <h3>Brand &amp; content</h3>
+        <div class="form-grid">
+          <div class="field"><label>Brand name</label><input id="inBrandName" /></div>
+          <div class="field"><label>Tagline</label><input id="inTagline" /></div>
+          <div class="field"><label>Top-right label</label><input id="inTopLabel" /></div>
+          <div class="field"><label>Small hero heading</label><input id="inSmallHeading" /></div>
+          <div class="field"><label>Main headline (use | for line break)</label><input id="inHeadline" /></div>
+          <div class="field"><label>Register button text</label><input id="inRegisterText" /></div>
+          <div class="field"><label>Registration URL</label><input id="inRegisterUrl" /></div>
+          <div class="field"><label>Small note under button</label><input id="inButtonNote" /></div>
+          <div class="field"><label>Buttons section heading</label><input id="inLinksHeading" /></div>
+        </div>
+        <div class="field"><label>Description</label><textarea id="inDescription" rows="2"></textarea></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>DMPlay logo</h3>
+        <p class="admin-sub">Upload logo image (PNG, JPG, SVG or WebP; max 2 MB). Uploading a new logo replaces the previous one.</p>
+        <div class="btn-row">
+          <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+          <button class="btn-admin btn-dark" id="uploadLogoBtn" type="button">Upload logo</button>
+        </div>
+        <div class="status-msg" id="logoStatus"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>Custom buttons manager</h3>
+        <p class="admin-sub">Add as many buttons as you need. Set exactly where each button sends visitors.</p>
+        <div id="customButtonsEditor"></div>
+        <button class="btn-admin btn-dark" id="addCustomBtn" type="button">＋ Add button</button>
+      </div>
+
+      <div class="admin-group">
+        <h3>Change admin password</h3>
+        <div class="form-grid">
+          <div class="field"><label>Current password</label><input type="password" id="curPassInput" /></div>
+          <div class="field"><label>New password (minimum 8 characters)</label><input type="password" id="newPassInput" /></div>
+        </div>
+        <button class="btn-admin btn-dark" id="updatePassBtn" type="button">Update admin password</button>
+        <div class="status-msg" id="passStatus"></div>
+      </div>
+
+      <div class="admin-group">
+        <h3>Colors &amp; appearance</h3>
+        <div class="form-grid">
+          <div class="field"><label>Background</label><input id="inBg" placeholder="#070709" /></div>
+          <div class="field"><label>Card background</label><input id="inCardBg" placeholder="rgba(16, 16, 20, 0.82)" /></div>
+          <div class="field"><label>Main text</label><input id="inText" placeholder="#f5f5f7" /></div>
+          <div class="field"><label>Secondary text</label><input id="inMuted" placeholder="#a1a1aa" /></div>
+          <div class="field"><label>Gold</label><input id="inGold" placeholder="#eab308" /></div>
+          <div class="field"><label>Red</label><input id="inRed" placeholder="#dc2626" /></div>
+        </div>
+        <div class="field">
+          <label>Custom CSS (advanced) — Tip: set <code>:root { --bg-logo: url("..."); }</code> to change the floating background image</label>
+          <textarea id="inCustomCss" placeholder=".hero { border-width: 2px; }"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-admin btn-gold" id="publishBtn" type="button">Publish changes</button>
+          <button class="btn-admin btn-dark" id="previewBtn" type="button">Preview changes</button>
+          <button class="btn-admin btn-red" id="logoutBtn" type="button">Log out</button>
+        </div>
+        <div class="status-msg" id="publishStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      brandName: "DMPLAY",
+      tagline: "OFFICIAL PORTAL",
+      topLabel: "✦ OFFICIAL LINKS",
+      smallHeading: "WELCOME TO DMPLAY",
+      headline: "PLAY YOUR WAY.|STAY CONNECTED.",
+      description: "Register using our official invitation link and explore our community links below.",
+      registerText: "REGISTER NOW ↗",
+      registerUrl: "https://dmplay20.com",
+      buttonNote: "Use the official invitation link to get started.",
+      linksHeading: "OFFICIAL LINKS & COMMUNITY",
+      logoUrl: "",
+      buttons: [
+        { title: "Official Telegram Discussion", subtitle: "Join our active community channel", url: "https://t.me" }
+      ],
+      bg: "",
+      cardBg: "",
+      text: "",
+      muted: "",
+      gold: "",
+      red: "",
+      customCss: ""
+    };
+
+    let state = structuredClone(DEFAULT_CONFIG);
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyConfig(cfg) {
+      state = { ...DEFAULT_CONFIG, ...cfg };
+      if (!Array.isArray(state.buttons)) state.buttons = DEFAULT_CONFIG.buttons;
+
+      document.title = `${state.brandName} · ${state.tagline}`;
+      $("viewBrandName").textContent = state.brandName;
+      $("footerBrand").textContent = state.brandName;
+      $("viewTagline").textContent = state.tagline;
+      $("viewTopLabel").textContent = state.topLabel;
+      $("viewSmallHeading").textContent = state.smallHeading;
+      $("viewHeadline").innerHTML = escapeHtml(state.headline).replace(/\|/g, "<br>");
+      $("viewDescription").textContent = state.description;
+      $("viewRegisterBtn").textContent = state.registerText;
+      $("viewRegisterBtn").href = state.registerUrl || "#";
+      $("viewButtonNote").textContent = state.buttonNote;
+      $("viewLinksHeading").textContent = state.linksHeading;
+
+      const logoBox = $("brandLogoBox");
+      if (state.logoUrl) {
+        logoBox.innerHTML = `<img src="${escapeHtml(state.logoUrl)}" alt="${escapeHtml(state.brandName)} logo" />`;
+      } else {
+        logoBox.textContent = (state.brandName || "DM").slice(0, 2).toUpperCase();
+      }
+
+      const grid = $("viewLinksGrid");
+      grid.innerHTML = state.buttons.map((b) => `
+        <a class="link-btn" href="${escapeHtml(b.url || "#")}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-btn-title">${escapeHtml(b.title || "Link")}</div>
+            ${b.subtitle ? `<div class="link-btn-sub">${escapeHtml(b.subtitle)}</div>` : ""}
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      `).join("");
+
+      const root = document.documentElement.style;
+      state.bg ? root.setProperty("--bg", state.bg) : root.removeProperty("--bg");
+      state.cardBg ? root.setProperty("--card-bg", state.cardBg) : root.removeProperty("--card-bg");
+      state.text ? root.setProperty("--text", state.text) : root.removeProperty("--text");
+      state.muted ? root.setProperty("--muted", state.muted) : root.removeProperty("--muted");
+      state.gold ? root.setProperty("--gold", state.gold) : root.removeProperty("--gold");
+      state.red ? root.setProperty("--red", state.red) : root.removeProperty("--red");
+
+      $("custom-user-css").textContent = state.customCss || "";
+    }
+
+    function fillAdminForm() {
+      $("inBrandName").value = state.brandName;
+      $("inTagline").value = state.tagline;
+      $("inTopLabel").value = state.topLabel;
+      $("inSmallHeading").value = state.smallHeading;
+      $("inHeadline").value = state.headline;
+      $("inRegisterText").value = state.registerText;
+      $("inRegisterUrl").value = state.registerUrl;
+      $("inButtonNote").value = state.buttonNote;
+      $("inLinksHeading").value = state.linksHeading;
+      $("inDescription").value = state.description;
+      $("inBg").value = state.bg || "";
+      $("inCardBg").value = state.cardBg || "";
+      $("inText").value = state.text || "";
+      $("inMuted").value = state.muted || "";
+      $("inGold").value = state.gold || "";
+      $("inRed").value = state.red || "";
+      $("inCustomCss").value = state.customCss || "";
+      renderButtonsEditor();
+    }
+
+    function renderButtonsEditor() {
+      const wrap = $("customButtonsEditor");
+      wrap.innerHTML = state.buttons.map((btn, idx) => `
+        <div class="custom-btn-row" data-idx="${idx}">
+          <input placeholder="Button title" value="${escapeHtml(btn.title)}" data-field="title" />
+          <input placeholder="Subtitle (optional)" value="${escapeHtml(btn.subtitle || "")}" data-field="subtitle" />
+          <input placeholder="https://..." value="${escapeHtml(btn.url)}" data-field="url" />
+          <button class="btn-admin btn-red" type="button" data-remove="${idx}">✕</button>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.closest(".custom-btn-row").dataset.idx);
+          state.buttons[idx][e.target.dataset.field] = e.target.value;
+        });
+      });
+
+      wrap.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const idx = Number(e.target.dataset.remove);
+          state.buttons.splice(idx, 1);
+          renderButtonsEditor();
+        });
+      });
+    }
+
+    function readAdminForm() {
+      return {
+        ...state,
+        brandName: $("inBrandName").value.trim() || DEFAULT_CONFIG.brandName,
+        tagline: $("inTagline").value.trim(),
+        topLabel: $("inTopLabel").value.trim(),
+        smallHeading: $("inSmallHeading").value.trim(),
+        headline: $("inHeadline").value.trim(),
+        registerText: $("inRegisterText").value.trim(),
+        registerUrl: $("inRegisterUrl").value.trim(),
+        buttonNote: $("inButtonNote").value.trim(),
+        linksHeading: $("inLinksHeading").value.trim(),
+        description: $("inDescription").value.trim(),
+        bg: $("inBg").value.trim(),
+        cardBg: $("inCardBg").value.trim(),
+        text: $("inText").value.trim(),
+        muted: $("inMuted").value.trim(),
+        gold: $("inGold").value.trim(),
+        red: $("inRed").value.trim(),
+        customCss: $("inCustomCss").value
+      };
+    }
+
+    async function initApp() {
+      try {
+        const res = await fetch("/api/config", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          applyConfig(data.config || {});
+        } else {
+          applyConfig({});
+        }
+      } catch {
+        applyConfig({});
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        try {
+          const sRes = await fetch("/api/session", { cache: "no-store" });
+          const sData = await sRes.json();
+          if (sData.authenticated) {
+            $("adminDashboard").classList.remove("hidden");
+            fillAdminForm();
+          } else {
+            $("adminLoginBox").classList.remove("hidden");
+          }
+        } catch {
+          $("adminLoginBox").classList.remove("hidden");
+        }
+      }
+    }
+
+    $("loginSubmitBtn").addEventListener("click", async () => {
+      const status = $("loginStatus");
+      status.className = "status-msg";
+      status.textContent = "Logging in...";
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: $("loginPassword").value })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          status.className = "status-msg error";
+          status.textContent = data.error || "Login failed.";
+          return;
+        }
+        $("adminLoginBox").classList.add("hidden");
+        $("adminDashboard").classList.remove("hidden");
+        fillAdminForm();
+      } catch {
+        status.className = "status-msg error";
+        status.textContent = "Network error.";
+      }
+    });
+
+    $("addCustomBtn").addEventListener("click", () => {
+      state.buttons.push({ title: "New Link", subtitle: "", url: "https://" });
+      renderButtonsEditor();
+    });
+
+    $("uploadLogoBtn").addEventListener("click", async () => {
+      const file = $("logoFileInput").files[0];
+      const status = $("logoStatus");
+      if (!file) {
+        status.className = "status-msg error";
+        status.textContent = "Please choose an image file first.";
+        return;
+      }
+      status.className = "status-msg";
+      status.textContent = "Uploading logo...";
+      const fd = new FormData();
+      fd.append("file", file);
+      try {
+        const res = await fetch("/api/logo", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          status.className = "status-msg error";
+          status.textContent = data.error || "Upload failed.";
+          return;
+        }
+        state.logoUrl = data.url;
+        applyConfig(state);
+        status.textContent = "Logo uploaded! Click Publish changes to save.";
+      } catch {
+        status.className = "status-msg error";
+        status.textContent = "Upload error.";
+      }
+    });
+
+    $("updatePassBtn").addEventListener("click", async () => {
+      const status = $("passStatus");
+      status.className = "status-msg";
+      status.textContent = "Updating password...";
+      try {
+        const res = await fetch("/api/password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            currentPassword: $("curPassInput").value,
+            newPassword: $("newPassInput").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          status.className = "status-msg error";
+          status.textContent = data.error || "Could not update password.";
+          return;
+        }
+        $("curPassInput").value = "";
+        $("newPassInput").value = "";
+        status.textContent = "Password updated! Use your new password next time.";
+      } catch {
+        status.className = "status-msg error";
+        status.textContent = "Network error.";
+      }
+    });
+
+    $("previewBtn").addEventListener("click", () => {
+      applyConfig(readAdminForm());
+      $("publishStatus").className = "status-msg";
+      $("publishStatus").textContent = "Preview applied (not published yet).";
+    });
+
+    $("publishBtn").addEventListener("click", async () => {
+      const nextCfg = readAdminForm();
+      applyConfig(nextCfg);
+      const status = $("publishStatus");
+      status.className = "status-msg";
+      status.textContent = "Publishing...";
+      try {
+        const res = await fetch("/api/config", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ config: nextCfg })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          status.className = "status-msg error";
+          status.textContent = data.error || "Publish failed.";
+          return;
+        }
+        status.textContent = "Published! Your live website has been updated.";
+      } catch {
+        status.className = "status-msg error";
+        status.textContent = "Network error while publishing.";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.href = window.location.pathname;
+    });
+
+    initApp();
+
+    /* Floating & Bouncing Mini-Logos Canvas */
+    (function () {
+      const canvas = $("dmplay-logo-bg");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const img = new Image();
+      let currentSrc = "";
+
+      function syncLogoSource() {
+        const raw = getComputedStyle(document.documentElement)
+          .getPropertyValue("--bg-logo")
+          .trim();
+        const match = raw.match(/^url\(["']?(.*?)["']?\)$/);
+        const nextSrc = match
+          ? match[1]
+          : (state.logoUrl || "/api/logo?v=" + Math.floor(Date.now() / 60000));
+        if (nextSrc && nextSrc !== currentSrc) {
+          currentSrc = nextSrc;
+          img.src = nextSrc;
+        }
+      }
+      syncLogoSource();
+      setInterval(syncLogoSource, 1500);
+
+      let w = 0, h = 0;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const COUNT = w < 640 ? 9 : 15;
+      const items = [];
+
+      for (let i = 0; i < COUNT; i++) {
+        const r = (w < 640 ? 22 : 30) + Math.random() * 18;
+        const x = r + Math.random() * Math.max(10, w - r * 2);
+        const y = r + Math.random() * Math.max(10, h - r * 2);
+        const speed = 0.45 + Math.random() * 0.75;
+        const angle = Math.random() * Math.PI * 2;
+        items.push({
+          x, y, r,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.012,
+          alpha: 0.25 + Math.random() * 0.25
+        });
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < items.length; i++) {
+          const a = items[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          a.rot += a.vrot;
+
+          if (a.x - a.r < 0) { a.x = a.r; a.vx = Math.abs(a.vx); }
+          if (a.x + a.r > w) { a.x = w - a.r; a.vx = -Math.abs(a.vx); }
+          if (a.y - a.r < 0) { a.y = a.r; a.vy = Math.abs(a.vy); }
+          if (a.y + a.r > h) { a.y = h - a.r; a.vy = -Math.abs(a.vy); }
+
+          for (let j = i + 1; j < items.length; j++) {
+            const b = items[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = a.r + b.r;
+
+            if (dist > 0 && dist < minDist) {
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = (minDist - dist) * 0.5;
+              a.x -= nx * overlap;
+              a.y -= ny * overlap;
+              b.x += nx * overlap;
+              b.y += ny * overlap;
+
+              const dvx = b.vx - a.vx;
+              const dvy = b.vy - a.vy;
+              const dot = dvx * nx + dvy * ny;
+              if (dot < 0) {
+                a.vx += dot * nx;
+                a.vy += dot * ny;
+                b.vx -= dot * nx;
+                b.vy -= dot * ny;
+                a.vrot = -a.vrot;
+                b.vrot = -b.vrot;
+              }
+            }
+          }
+
+          if (img.complete && img.naturalWidth > 0) {
+            ctx.save();
+            ctx.globalAlpha = a.alpha;
+            ctx.translate(a.x, a.y);
+            ctx.rotate(a.rot);
+            ctx.drawImage(img, -a.r, -a.r, a.r * 2, a.r * 2);
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
+</body>
+</html>
